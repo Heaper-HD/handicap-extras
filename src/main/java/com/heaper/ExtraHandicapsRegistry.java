@@ -82,6 +82,17 @@ public class ExtraHandicapsRegistry {
         register(new Pica());
         register(new Amnesia());
         register(new RestlessLegs());
+        register(new Alektorophobia());
+        register(new Arachnophobia());
+        register(new Ombrophobia());
+        register(new Bathophobia());
+        register(new Haphephobia());;
+        register(new Pyromania());
+        register(new Bipolarity());
+        register(new Cannibalism());
+        register(new SlowMetabolism());
+        register(new FastMetabolism());
+        register(new Tapeworm());
 
         frozen = true;
     }

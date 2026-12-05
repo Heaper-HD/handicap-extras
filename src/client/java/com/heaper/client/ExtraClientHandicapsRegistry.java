@@ -45,6 +45,12 @@ public class ExtraClientHandicapsRegistry {
         register(new StageFrightClient());
         register(new ThalassophobiaClient());
         register(new SynesthesiaClient());
+        register(new AlektorophobiaClient());
+        register(new ArachnophobiaClient());
+        register(new OmbrophobiaClient());
+        register(new BathophobiaClient());
+        register(new HyperacusisClient());
+        register(new EchopraxiaClient());
 
         frozen = true;
     }

@@ -14,7 +14,9 @@
 		"ItemStackDurabilityMixin",
 		"ServerPlayerSleepingMixin",
 		"HoardingMenuMixin",
-		"HoardingSlotMixin"
+		"HoardingSlotMixin",
+		"ProcrastinationSlotMixin",
+		"PlayerExhaustionMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -1,5 +1,6 @@
 package com.heaper;
 
+import com.handicap.Handicap;
 import com.heaper.chat.ChatPipeline;
 import com.heaper.network.CameraJoltPayload;
 import com.heaper.network.ImpulsePayload;
@@ -29,6 +30,11 @@ public class HandicapExtras implements ModInitializer {
 		PayloadTypeRegistry.serverboundPlay().register(StrainPayload.TYPE, StrainPayload.CODEC);
 
 		ExtraHandicapsRegistry.init();
+		LOGGER.info(Handicap.values().length + " handicaps registered.");
+		if (Handicap.values().length > 128) {
+			throw new IllegalStateException("Too many handicaps (" + Handicap.values().length + "): the sync mask only holds 128");
+		}
+
 		ExtraHandicapManager.register();
 		ChatPipeline.register();
 
