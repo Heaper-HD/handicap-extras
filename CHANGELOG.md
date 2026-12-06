@@ -3,7 +3,7 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.1.0-beta] - 2026-12-06
 
 ### Added
 - Integration with Handicap 1.6.0: new handicaps are added to Handicap's handicap list, so they work with its commands, random rolls, timer, settings, saving and syncing.
@@ -101,3 +101,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Arthritis** (from Handicap): below full health you also can only eat, and you deal 60% less damage.
 - **Narcolepsy** (from Handicap): other players can slap you awake while you're asleep.
 - Every new handicap has a short, vague description in the style of Handicap's own, so players find out how it works by playing.
+
+### Known issues
+- Requires exactly Handicap 1.6.0. Handicap 1.7.0 adds 3 handicaps, which takes the total past the 128 that Handicap can sync, so the game refuses to start with it.
+- Some multiplayer handicaps (Broken Telephone, Echolalia, Aphasia, Conjoined, Can't Feed Yourself, and others) can still be rolled in single player, where they do nothing or don't make sense.
+- With Bipolarity, refused food still keeps showing you are eating and doesn't cancel the animation.

@@ -1,12 +1,20 @@
+![Handicap Extras](.github/assets/banner.png)
+[![build](https://github.com/Heaper-HD/handicap-extras/actions/workflows/build.yml/badge.svg)](https://github.com/Heaper-HD/handicap-extras/actions)
+
 # Handicap Extras
 
 An addon for the [Handicap](https://github.com/FERSPl/Handicap) mod that adds 64 new handicaps, from phobias and strange appetites to multiplayer chaos.
+
+> **Beta.** Expect bugs and missing features. See the [changelog](CHANGELOG.md) for known issues.
 
 The new handicaps plug straight into Handicap's own systems: they show up in its commands, random rolls, timer, settings and handicap list, and are saved and synced like the originals.
 
 In game, each handicap only gets a short, vague description, so you find out how it works by playing. The tables below spoil the details.
 
 ## Handicaps
+
+<details>
+<summary><b>Show all handicaps (spoilers)</b></summary>
 
 ### Body
 
@@ -124,11 +132,13 @@ In game, each handicap only gets a short, vague description, so you find out how
 | Arthritis | Below full health you also can only eat, and you deal 60% less damage. |
 | Narcolepsy | Other players can slap you awake while you're asleep. |
 
+</details>
+
 ## Requirements
 
 - Minecraft 26.3
 - Fabric Loader and Fabric API
-- [Handicap](https://www.curseforge.com/minecraft/mc-mods/handicap) 1.6.0 (Fabric)
+- [Handicap](https://www.curseforge.com/minecraft/mc-mods/handicap) **1.6.0 exactly** (Fabric). 1.7.0 is not supported yet.
 - Java 25
 
 Install on **both the server and every client**. The new handicaps are added to Handicap's handicap list, so a client without the addon would disagree with the server about which handicap is which.
@@ -143,13 +153,12 @@ Everything is controlled through Handicap's existing commands and settings scree
 
 ## Building
 
-1. Put the Handicap Fabric jar in `libs/` (the build expects `libs/handicap-fabric-1.6.0.jar`).
-2. Run `./gradlew build`. The addon jar ends up in `build/libs/`.
+Run `./gradlew build`. The addon jar ends up in `build/libs/`.
 
 ### Testing multiplayer locally
 
 - `runServer` creates `run/`. Set `eula=true` in `run/eula.txt`, and `online-mode=false` and `enforce-secure-profile=false` in `run/server.properties`.
-- The build generates extra client run configs (`Minecraft Client 2`, `3`, ...) with their own usernames and run folders. The count is set by `dev_clients` in `gradle.properties`.
+- The build generates extra client run configs (`Minecraft Client 2`, `3`, ...) with their own usernames and run folders. The count is set by `dev_client` in `gradle.properties`.
 - Connect each client to `localhost`.
 
 ## Credits

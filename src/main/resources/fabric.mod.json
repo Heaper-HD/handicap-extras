@@ -3,7 +3,7 @@
 	"id": "handicap_extras",
 	"version": "${version}",
 	"name": "Handicap Extras",
-	"description": "Addon for the handicap mod, adds some more handicaps and multiplayer features",
+	"description": "Addon for the Handicap mod that adds 64 new handicaps, from phobias and strange appetites to multiplayer chaos",
 	"authors": [
 		"Heaper"
 	],
