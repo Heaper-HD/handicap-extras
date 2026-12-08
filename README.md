@@ -138,14 +138,14 @@ In game, each handicap only gets a short, vague description, so you find out how
 
 - Minecraft 26.3
 - Fabric Loader and Fabric API
-- [Handicap](https://www.curseforge.com/minecraft/mc-mods/handicap) **1.6.0 exactly** (Fabric). 1.7.0 is not supported yet.
+- [Handicap](https://www.curseforge.com/minecraft/mc-mods/handicap) **1.7.0 exactly** (Fabric). 1.8.0 is not supported yet.
 - Java 25
 
 Install on **both the server and every client**. The new handicaps are added to Handicap's handicap list, so a client without the addon would disagree with the server about which handicap is which.
 
 ### Compatibility
 
-Handicap syncs handicaps as a 128-slot list. Handicap 1.6.0 plus this addon fills it exactly. If a future Handicap update adds more, the game stops at launch with a clear error instead of mixing up handicaps; this addon will need an update for that version.
+Handicap syncs at most 128 handicaps. Handicap 1.7.0 plus this addon has 131, so the addon syncs the extra ones itself, raising the limit to 192. Each version of this addon is built for one exact Handicap version; a newer Handicap needs an addon update first.
 
 ## Usage
 

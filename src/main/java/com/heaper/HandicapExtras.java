@@ -2,10 +2,7 @@ package com.heaper;
 
 import com.handicap.Handicap;
 import com.heaper.chat.ChatPipeline;
-import com.heaper.network.CameraJoltPayload;
-import com.heaper.network.ImpulsePayload;
-import com.heaper.network.StrainPayload;
-import com.heaper.network.TetherPayload;
+import com.heaper.network.*;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -17,9 +14,6 @@ import org.slf4j.LoggerFactory;
 public class HandicapExtras implements ModInitializer {
 	public static final String MOD_ID = "handicap_extras";
 
-	// This logger is used to write text to the console and the log file.
-	// It is considered best practice to use your mod id as the logger's name.
-	// That way, it's clear which mod wrote info, warnings, and errors.
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	@Override
@@ -28,10 +22,13 @@ public class HandicapExtras implements ModInitializer {
 		PayloadTypeRegistry.clientboundPlay().register(ImpulsePayload.TYPE, ImpulsePayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(TetherPayload.TYPE, TetherPayload.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(StrainPayload.TYPE, StrainPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(ExtraMaskPayload.TYPE, ExtraMaskPayload.CODEC);
+
+		ExtraMaskSync.register();
 
 		ExtraHandicapsRegistry.init();
 		LOGGER.info(Handicap.values().length + " handicaps registered.");
-		if (Handicap.values().length > 128) {
+		if (Handicap.values().length > 192) {
 			throw new IllegalStateException("Too many handicaps (" + Handicap.values().length + "): the sync mask only holds 128");
 		}
 

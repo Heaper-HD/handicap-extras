@@ -3,6 +3,17 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.0-beta] - 2026-12-08
+
+### Changed
+- Now required **Handicap 1.7.0** (was 1.6.0).
+- Raised the handicap limit from 128 to 192. Handicap only sync 128 handicaps, so the addon now syncs the ones past that itself, and Handicap 1.7.0 plus this (131 handicaps) works.
+
+## Know issues
+- Handicap 1.8.0 isn't supported yet.
+- Some multiplayer handicaps can still be rolled in singleplayer, where they do nothing or don't make sense.
+- With Bipolarity, refused food still keeps showing you are eating and doesn't cancel the animation.
+
 ## [0.1.0-beta] - 2026-12-06
 
 ### Added

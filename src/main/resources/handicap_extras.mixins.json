@@ -16,7 +16,9 @@
 		"HoardingMenuMixin",
 		"HoardingSlotMixin",
 		"ProcrastinationSlotMixin",
-		"PlayerExhaustionMixin"
+		"PlayerExhaustionMixin",
+		"HandicapLimitMixin",
+		"ClientStateMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
