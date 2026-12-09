@@ -138,7 +138,7 @@ In game, each handicap only gets a short, vague description, so you find out how
 
 - Minecraft 26.3
 - Fabric Loader and Fabric API
-- [Handicap](https://www.curseforge.com/minecraft/mc-mods/handicap) **1.7.0 exactly** (Fabric). 1.8.0 is not supported yet.
+- [Handicap](https://www.curseforge.com/minecraft/mc-mods/handicap) **1.8.0 exactly** (Fabric).
 - Java 25
 
 Install on **both the server and every client**. The new handicaps are added to Handicap's handicap list, so a client without the addon would disagree with the server about which handicap is which.
