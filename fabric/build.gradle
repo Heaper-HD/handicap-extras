@@ -1,0 +1,95 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+	archivesName = "${mod_id}-fabric"
+}
+
+version = "${mod_version}+mc${mc_label}"
+group = project.group
+
+repositories {
+	maven {
+		url = "https://cursemaven.com"
+		content {
+			includeGroup "curse.maven"
+		}
+	}
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"handicap_extras" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+
+	runs {
+		configureEach {
+			vmArg "-Dmixin.debug.export=true"
+		}
+
+		client {
+			programArgs "--username", "Player1"
+		}
+
+		def extraClient = (project.findProperty("dev_client") ?: "3") as int
+		(2..extraClient + 1).each { i ->
+			create("client$i") {
+				client()
+				name = "Minecraft Client $i"
+				programArgs "--username", "Player$i"
+				runDir "run-client$i"
+			}
+		}
+	}
+}
+
+sourceSets {
+	main {
+		java.srcDir '../common/src/main/java'
+		resources.srcDir '../common/src/main/resources'
+	}
+	client {
+		java.srcDir '../common/src/client/java'
+		resources.srcDir '../common/src/client/resources'
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "curse.maven:handicap-1758595:10147637"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def modId = project.mod_id
+	inputs.property "modId", modId
+	from(rootProject.file('LICENSE')) {
+		rename { "${it}_${modId}" }
+	}
+}

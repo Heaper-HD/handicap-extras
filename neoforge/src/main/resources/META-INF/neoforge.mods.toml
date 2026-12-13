@@ -1,0 +1,42 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="LGPL-3.0-only"
+issueTrackerURL="https://github.com/Heaper-HD/handicap-extras/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Handicap Extras"
+iconFile="assets/handicap_extras/icon.png"
+authors="Heaper"
+displayURL="https://github.com/Heaper-HD/handicap-extras"
+description='''
+Addon for the Handicap mod that adds 64 new handicaps, from phobias and strange appetites to multiplayer chaos
+'''
+
+[[mixins]]
+config="handicap_extras.mixins.json"
+
+[[mixins]]
+config="handicap_extras.client.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_min_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${neo_minecraft_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="handicap"
+    type="required"
+    versionRange="[1.8.0,1.8.1)"
+    ordering="AFTER"
+    side="BOTH"
