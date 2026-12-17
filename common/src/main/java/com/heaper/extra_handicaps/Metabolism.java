@@ -14,7 +14,7 @@ import java.util.List;import java.util.concurrent.atomic.AtomicInteger;
 
 public class Metabolism extends ExtraHandicap {
     private static final AttributeModifier.Operation OP = AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL;
-    private static final int SECONDS_TO_MAX = 30;
+    private static final int SECONDS_TO_MAX = 3600;
     private static final float STEP = 0.05f;
     private static final List<Metabolism> ALL = new ArrayList<>();
 

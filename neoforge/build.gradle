@@ -47,7 +47,7 @@ neoForge {
 }
 
 dependencies {
-    implementation "curse.maven:handicap-1758595:10147566"
+    implementation "curse.maven:handicap-1758595:10326087"
 }
 
 processResources {
