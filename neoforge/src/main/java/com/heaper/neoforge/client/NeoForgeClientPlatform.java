@@ -4,8 +4,8 @@ import com.heaper.client.platform.ClientPlatform;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 
@@ -15,7 +15,7 @@ import java.util.function.Consumer;
 
 public class NeoForgeClientPlatform implements ClientPlatform {
     private final List<Consumer<RegisterClientPayloadHandlersEvent>> receivers = new ArrayList<>();
-    private final List<Consumer<RegisterGuiLayersEvent>> layers = new ArrayList<>();
+    private final List<Consumer<RegisterHudLayersEvent>> layers = new ArrayList<>();
 
     @Override
     public <T extends CustomPacketPayload> void registerReceiver(CustomPacketPayload.Type<T> type, Consumer<T> handler) {
@@ -29,14 +29,14 @@ public class NeoForgeClientPlatform implements ClientPlatform {
 
     @Override
     public void registerHud(Identifier id, Consumer<GuiGraphicsExtractor> render) {
-        layers.add(e -> e.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, id, (g, delta) -> render.accept(g)));
+        layers.add(e -> e.registerAbove(VanillaHudLayers.CAMERA_OVERLAYS, id, render::accept));
     }
 
     void applyReceivers(RegisterClientPayloadHandlersEvent event) {
         receivers.forEach(r -> r.accept(event));
     }
 
-    void applyLayers(RegisterGuiLayersEvent event) {
+    void applyLayers(RegisterHudLayersEvent event) {
         layers.forEach(l -> l.accept(event));
     }
 }

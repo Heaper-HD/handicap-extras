@@ -1,7 +1,6 @@
 package com.heaper.extra_handicaps;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
@@ -14,7 +13,7 @@ public class Bathophobia extends PanicPhobia{
         if (p.level().dimension() != Level.OVERWORLD || p.getY() >= 0) {
             return 0f;
         }
-        return Mth.clamp((float) -p.getY() / 64f, 0f, 1f);
+        return Math.clamp((float) -p.getY() / 64f, 0f, 1f);
     }
 
     @Override

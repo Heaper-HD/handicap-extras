@@ -3,6 +3,24 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.0-beta] - 2026-12-18
+
+### Added
+- **NeoForge** support. The addon now ships as two jars: `handicap_extras-fabric` (Fabric and Quilt) and `handicap_extras-neoforge`.
+- **Quilt** support, using the Fabric jar.
+
+### Changed
+- Now requires **Minecraft 26.4** (was 26.3).
+- Now requires **Handicap 1.9.0** (was 1.8.0).
+- The code is split into a shared module and one small module per loader, so both loaders get the same handicaps and fixes at the same time.
+- Addon data (limbs lost to Cannibalism, Metabolism progress) is now saved with the world instead of through Fabric-only storage.
+
+### Known issues
+- The translations follow Minecraft's language. If a language is forced in Handicap's settings (instead of Auto), this addon's handicaps stay in Minecraft's language.
+- Some multiplayer handicaps can still be rolled in single player, where they do nothing.
+- With Bipolarity, refused food still keeps showing you are eating and doesn't cancel the animation.
+- NeoForge for Minecraft 26.4 is still in beta, so the NeoForge version may break on NeoForge updates.
+
 ## [0.3.0-beta] - 2026-12-08
 
 ## Added

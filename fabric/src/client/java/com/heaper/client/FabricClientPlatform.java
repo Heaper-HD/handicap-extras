@@ -23,6 +23,6 @@ public class FabricClientPlatform implements ClientPlatform {
 
     @Override
     public void registerHud(Identifier id, Consumer<GuiGraphicsExtractor> renderer) {
-        HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, id, (graphics, deltaTracker) -> renderer.accept(graphics));
+        HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, id, renderer::accept);
     }
 }

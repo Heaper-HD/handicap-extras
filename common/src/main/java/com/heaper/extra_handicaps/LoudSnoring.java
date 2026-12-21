@@ -5,6 +5,7 @@ import com.heaper.util.Nearby;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.animal.pig.PigSoundVariants;
 import net.minecraft.world.entity.player.Player;
 
 public class LoudSnoring extends ExtraHandicap {
@@ -20,7 +21,7 @@ public class LoudSnoring extends ExtraHandicap {
             return;
         }
 
-        p.level().playSound(null, p.blockPosition(), SoundEvents.PIG_AMBIENT_BABY.value(), SoundSource.PLAYERS, 1.1f, 0.3f);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.PIG_SOUNDS.get(PigSoundVariants.SoundSet.CLASSIC).babySounds().ambientSound().get(), SoundSource.PLAYERS, 1.1f, 0.3f);
 
         for (Player nearby : Nearby.players(p, RANGE)) {
             if (nearby instanceof ServerPlayer other && other.isSleeping()) {

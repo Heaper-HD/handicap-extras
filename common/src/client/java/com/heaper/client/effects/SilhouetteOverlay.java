@@ -3,7 +3,7 @@ package com.heaper.client.effects;
 import com.heaper.HandicapExtras;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -55,7 +55,7 @@ public class SilhouetteOverlay {
             return;
         }
 
-        float lookDown = Mth.clamp((mc.player.getXRot() - 20f) / 40f, 0f, 1f);
+        float lookDown = Math.clamp((mc.player.getXRot() - 20f) / 40f, 0f, 1f);
         long now = System.currentTimeMillis();
         int w = g.guiWidth();
         int h = g.guiHeight();
@@ -80,7 +80,8 @@ public class SilhouetteOverlay {
 
             float alpha = Mth.sin(t * Mth.PI) * MAX_ALPHA * lookDown;
             int color = (Math.round(255 * alpha) << 24) | 0x000000;
-            g.blit(RenderPipelines.GUI_TEXTURED, s.right() ? RIGHT : LEFT,
+
+            g.blit(GuiPipeline.TEXTURED, s.right() ? RIGHT : LEFT,
                     x, y, 0f, 0f, sw, sh, 256, 96, 256, 96, color);
         }
     }

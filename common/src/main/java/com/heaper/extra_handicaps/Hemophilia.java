@@ -37,7 +37,7 @@ public class Hemophilia extends ExtraHandicap {
         if (!healer.isCreative()) {
             stack.shrink(1);
         }
-        patient.level().playSound(null, patient.blockPosition(), SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 1f, 1.2f);
+        patient.level().playSound(null, patient.blockPosition(), SoundEvents.WOOL.placeSound().get(), SoundSource.PLAYERS, 1f, 1.2f);
         if (healer == patient) {
             overlay(patient, "You bandage the wound.");
         } else {

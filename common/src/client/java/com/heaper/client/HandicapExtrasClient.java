@@ -22,7 +22,7 @@ public class HandicapExtrasClient {
 		ClientServices.platform().registerReceiver(CameraJoltPayload.TYPE, payload -> {
 			LocalPlayer p = Minecraft.getInstance().player;
 			if (p == null) return;
-			p.setXRot(Mth.clamp(p.getXRot() + payload.pitch(), -90f, 90f));
+			p.setXRot(Math.clamp(p.getXRot() + payload.pitch(), -90f, 90f));
 			p.setYRot(p.getYRot() + payload.yaw());
 		});
 		ClientServices.platform().registerReceiver(ExtraMaskPayload.TYPE, ExtraMask::apply);

@@ -136,16 +136,28 @@ In game, each handicap only gets a short, vague description, so you find out how
 
 ## Requirements
 
-- Minecraft 26.3
-- Fabric Loader and Fabric API
-- [Handicap](https://www.curseforge.com/minecraft/mc-mods/handicap) **1.8.0 exactly** (Fabric).
+- Minecraft 26.4
+- One of:
+  - **Fabric** Loader and Fabric API, with the `-fabric` jar
+  - **Quilt** Loader and (Quilted) Fabric API, with the `-fabric` jar
+  - **NeoForge**, with the `-neoforge` jar
+- [Handicap](https://www.curseforge.com/minecraft/mc-mods/handicap) **1.9.0 exactly**, for the same loader
 - Java 25
 
 Install on **both the server and every client**. The new handicaps are added to Handicap's handicap list, so a client without the addon would disagree with the server about which handicap is which.
 
 ### Compatibility
 
-Handicap syncs at most 128 handicaps. Handicap 1.7.0 plus this addon has 131, so the addon syncs the extra ones itself, raising the limit to 192. Each version of this addon is built for one exact Handicap version; a newer Handicap needs an addon update first.
+Handicap syncs at most 128 handicaps. Together with this addon there are more than that, so the addon syncs the extra ones itself, raising the limit to 192.
+
+Each version of this addon is built for one exact Handicap version, because it hooks into Handicap's internals. A newer Handicap needs an addon update first; the game will refuse to start and tell you which version is required.
+
+| Addon | Minecraft | Handicap | Loaders |
+|---|---|---|---|
+| 0.4.0-beta | 26.4 & 26.3| 1.9.0 | Fabric, Quilt, NeoForge |
+| 0.3.0-beta | 26.3 | 1.8.0 | Fabric |
+| 0.2.0-beta | 26.3 | 1.7.0 | Fabric |
+| 0.1.0-beta | 26.3 | 1.6.0 | Fabric |
 
 ## Usage
 
@@ -153,12 +165,20 @@ Everything is controlled through Handicap's existing commands and settings scree
 
 ## Building
 
-Run `./gradlew build`. The addon jar ends up in `build/libs/`.
+The project is split into three modules:
+
+- `common/`: all the handicaps and shared logic, with no loader-specific code
+- `fabric/`: the Fabric (and Quilt) entry points and event wiring
+- `neoforge/`: the NeoForge entry points and event wiring
+
+Run `./gradlew build`. The jars end up in `fabric/build/libs/` and `neoforge/build/libs/`.
+
+The `main` branch targets the latest supported Minecraft version. Older versions live on their own branches (for example `26.3`).
 
 ### Testing multiplayer locally
 
-- `runServer` creates `run/`. Set `eula=true` in `run/eula.txt`, and `online-mode=false` and `enforce-secure-profile=false` in `run/server.properties`.
-- The build generates extra client run configs (`Minecraft Client 2`, `3`, ...) with their own usernames and run folders. The count is set by `dev_client` in `gradle.properties`.
+- `./gradlew :fabric:runServer` or `./gradlew :neoforge:runServer` creates `fabric/run/` or `neoforge/run/`. Set `eula=true` in `run/eula.txt`, and `online-mode=false` and `enforce-secure-profile=false` in `run/server.properties`.
+- On Fabric, the build generates extra client run configs (`Minecraft Client 2`, `3`, ...) with their own usernames and run folders. The count is set by `dev_client` in `gradle.properties` (default 3).
 - Connect each client to `localhost`.
 
 ## Credits

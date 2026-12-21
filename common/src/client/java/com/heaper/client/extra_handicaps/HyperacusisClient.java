@@ -66,7 +66,11 @@ public class HyperacusisClient extends ExtraClientHandicap implements SoundEvent
     }
 
     @Override
-    public void onPlaySound(SoundInstance sound, WeighedSoundEvents soundEvent, float range) {
+    public void onPlaySound(SoundInstance sound, WeighedSoundEvents soundEvent, float range, boolean soundEngineLoaded) {
+        if (!soundEngineLoaded) {
+            return;
+        }
+
         LocalPlayer p = Minecraft.getInstance().player;
         if (!active || p == null || !isLoud(sound.getIdentifier().getPath())) {
             return;
@@ -79,13 +83,13 @@ public class HyperacusisClient extends ExtraClientHandicap implements SoundEvent
             double dz = sound.getZ() - p.getZ();
             dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
         }
-        float loudness = Mth.clamp(sound.getVolume() * (1f - (float) dist / Math.max(range, 1f)), 0f, 1f);
+        float loudness = Math.clamp(sound.getVolume() * (1f - (float) dist / Math.max(range, 1f)), 0f, 1f);
         if (loudness < TRIGGER) {
             return;
         }
 
         stun = Math.max(stun, loudness);
-        p.setXRot(Mth.clamp(p.getXRot() + (p.getRandom().nextFloat() - 0.5f) * 14f * loudness, -90f, 90f));
+        p.setXRot(Math.clamp(p.getXRot() + (p.getRandom().nextFloat() - 0.5f) * 14f * loudness, -90f, 90f));
         p.setYRot(p.getYRot() + (p.getRandom().nextFloat() - 0.5f) * 18f * loudness);
 
     }

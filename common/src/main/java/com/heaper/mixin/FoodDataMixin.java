@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(FoodData.class)
 public abstract class FoodDataMixin {
     @WrapOperation(method = "tick", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/server/level/ServerPlayer;heal(F)V"))
+            target = "Lnet/minecraft/server/level/ServerPlayer;healNaturally(F)V"))
     private void handicap_extras$anemia(ServerPlayer player, float amount, Operation<Void> original) {
         original.call(player, Anemia.scale(player, amount));
     }

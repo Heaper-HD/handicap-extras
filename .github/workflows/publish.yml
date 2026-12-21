@@ -1,0 +1,45 @@
+name: publish
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+
+      - name: read project info
+        id: info
+        run: |
+          prop() { grep -E "^1=" gradle.properties | cut -d= -f2- | tr -d '\r'; }
+          MOD_VERSION="$(prop mod_version)"
+          TAG="${{ github.event.release.tag_name }}"
+          if [ "$TAG" != "v$MOD_VERSION" ]; then
+            echo "::error::Tag '$TAG' does not match mod_version '$MOD_VERSION' in gradle.properties (expected 'v$MOD_VERSION')."
+            exit 1
+          fi
+          echo "mod_version=$MOD_VERSION" >> "$GITHUB_OUTPUT"
+          echo "mc_version=$(prop minecraft_version)" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event.release.prerelease }}" = "true" ]; then
+            echo "version_type=beta" >> "$GITHUB_OUTPUT"
+          else
+            echo "version_type=release" >> "$GITHUB_OUTPUT"
+          if
+          
+          -

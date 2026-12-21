@@ -56,7 +56,7 @@ public class ThalassophobiaClient extends ConditionRampHandicap {
             return 0f;
         }
         float depth = (waterBelow(p) - SAFE_DEPTH) / (float) (MAX_DEPTH - SAFE_DEPTH);
-        return Mth.clamp(depth, 0f, 1f) * (boat ? BOAT_FACTOR : 1f);
+        return Math.clamp(depth, 0f, 1f) * (boat ? BOAT_FACTOR : 1f);
     }
 
     @Override

@@ -2,7 +2,7 @@ package com.heaper.client.effects;
 
 import com.heaper.HandicapExtras;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -52,7 +52,7 @@ public class SynesthesiaOverlay {
         float rad = relAngle * Mth.DEG_TO_RAD;
         float fx = 0.5f + Mth.sin(rad) * radius + (RANDOM.nextFloat() - 0.5f) * 0.06f;
         float fy = 0.5f - Mth.cos(rad) * radius + (RANDOM.nextFloat() - 0.5f) * 0.06f;
-        float size = Mth.lerp(loudness, 14f, 56f) * Mth.clamp(1f / Math.max(pitch, 0.1f), 0.5f, 2f);
+        float size = Mth.lerp(loudness, 14f, 56f) * Math.clamp(1f / Math.max(pitch, 0.1f), 0.5f, 2f);
 
         if (SHAPES.size() >= MAX_SHAPES) {
             SHAPES.pollFirst();
@@ -107,7 +107,7 @@ public class SynesthesiaOverlay {
             int cy = Math.round(s.fy() * h + s.driftY() * t);
             int color = (Math.round(255 * alpha) << 24) | s.kind().rgb;
 
-            g.blit(RenderPipelines.GUI_TEXTURED, s.kind().texture,
+            g.blit(GuiPipeline.TEXTURED, s.kind().texture,
                     cx - size / 2, cy - size / 2, 0f, 0f, size, size, TEX, TEX, TEX, TEX, color);
         }
     }
