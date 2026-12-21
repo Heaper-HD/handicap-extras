@@ -23,11 +23,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [0.3.0-beta] - 2026-12-08
 
-## Added
+### Added
 - Added the translation for French, Spanish, and Brazilian Portuguese for all the addon's handicaps.
 
 ### Changed
-- Now required **Handicap 1.8.0** (was 1.7.0).
+- Now requires **Handicap 1.8.0** (was 1.7.0).
 - Updated the HandicapsMixin to fit the new model.
 
 ### Known issues
