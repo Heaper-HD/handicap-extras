@@ -137,15 +137,27 @@ In game, each handicap only gets a short, vague description, so you find out how
 ## Requirements
 
 - Minecraft 26.3
-- Fabric Loader and Fabric API
-- [Handicap](https://www.curseforge.com/minecraft/mc-mods/handicap) **1.8.0 exactly** (Fabric).
+- One of:
+  - **Fabric** Loader and Fabric API, with the `-fabric` jar
+  - **Quilt** Loader and (Quilted) Fabric API, with the `-fabric` jar
+  - **NeoForge**, with the `-neoforge` jar
+- [Handicap](https://www.curseforge.com/minecraft/mc-mods/handicap) **1.9.0 exactly**, for the same loader
 - Java 25
 
 Install on **both the server and every client**. The new handicaps are added to Handicap's handicap list, so a client without the addon would disagree with the server about which handicap is which.
 
 ### Compatibility
 
-Handicap syncs at most 128 handicaps. Handicap 1.7.0 plus this addon has 131, so the addon syncs the extra ones itself, raising the limit to 192. Each version of this addon is built for one exact Handicap version; a newer Handicap needs an addon update first.
+Handicap syncs at most 128 handicaps. Together with this addon there are more than that, so the addon syncs the extra ones itself, raising the limit to 192.
+
+Each version of this addon is built for one exact Handicap version, because it hooks into Handicap's internals. A newer Handicap needs an addon update first; the game will refuse to start and tell you which version is required.
+
+| Addon | Minecraft | Handicap | Loaders |
+|---|---|---|---|
+| 0.4.0-beta | 26.4 | 1.9.0 | Fabric, Quilt, NeoForge |
+| 0.3.0-beta | 26.3 | 1.8.0 | Fabric |
+| 0.2.0-beta | 26.3 | 1.7.0 | Fabric |
+| 0.1.0-beta | 26.3 | 1.6.0 | Fabric |
 
 ## Usage
 
