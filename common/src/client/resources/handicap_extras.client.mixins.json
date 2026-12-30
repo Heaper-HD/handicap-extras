@@ -6,7 +6,8 @@
 		"CameraMixin",
       	"TextScrambleMixin",
 		"CompassAngleMixin",
-		"KeyboardInputMixin"
+		"KeyboardInputMixin",
+		"HandicapSettingsScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

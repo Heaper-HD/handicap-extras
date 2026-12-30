@@ -1,4 +1,10 @@
 {
+  "handicap_extras.settings.multiplayer": "Multijugador: %s",
+  "handicap_extras.settings.multiplayer.on": "Activado",
+  "handicap_extras.settings.multiplayer.off": "Desactivado",
+  "handicap_extras.settings.multiplayer.mixed": "Mixto",
+  "handicap_extras.settings.multiplayer.tooltip": "Los handicaps que necesitan a otros jugadores, como Siameses o Teléfono descompuesto. Desactívalos para jugar solo.",
+  "handicap_extras.settings.multiplayer.locked": "Solo un operador puede cambiar esto, en un mundo donde el servidor tiene Handicap.",
   "handicap.handicap.separation_anxiety.name": "Ansiedad por separación",
   "handicap.handicap.separation_anxiety.desc": "No llevas bien estar solo",
   "handicap.handicap.gigantism.name": "Gigantismo",

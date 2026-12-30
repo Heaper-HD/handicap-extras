@@ -1,9 +1,13 @@
 package com.heaper.extra_handicaps;
 
+import com.handicap.Handicap;
+import com.handicap.client.ClientState;
 import com.heaper.ExtraHandicap;
+import com.heaper.network.BipolarityPayload;
 import com.heaper.platform.ExtraEvents;
+import com.heaper.platform.Services;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.chat.Component;import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -26,11 +30,13 @@ public class Bipolarity extends ExtraHandicap {
     private static final float AGGRO_CHANCE = 0.25f;
     private static final double AGGRO_REACH = 3.0;
 
+    public static volatile Phase clientPhase = Phase.NORMAL;
+
     public enum Combat { NONE, PASSIVE, AGGRESSIVE }
     public enum Diet { NONE, VEGETARIAN, CARNIVORE }
 
     public record Phase(Combat combat, Diet diet) {
-        static final Phase NORMAL = new Phase(Combat.NONE, Diet.NONE);
+        public static final Phase NORMAL = new Phase(Combat.NONE, Diet.NONE);
     }
 
     private static final class State {
@@ -84,6 +90,7 @@ public class Bipolarity extends ExtraHandicap {
         if (s.phase.combat() == Combat.AGGRESSIVE && p.getRandom().nextFloat() < AGGRO_CHANCE) {
             lashOut(p);
         }
+        sync(p, s.phase);
     }
 
     private static void lashOut(ServerPlayer p) {
@@ -122,34 +129,56 @@ public class Bipolarity extends ExtraHandicap {
         });
 
         ExtraEvents.USE_ITEM.register((player, level, hand) -> {
-            if (!(player instanceof ServerPlayer sp) || !has(sp)) {
+            Phase ph;
+            if (level.isClientSide()) {
+                if (!ClientState.has(Handicap.byId(this.id()))) {
+                    return InteractionResult.PASS;
+                }
+                ph = clientPhase;
+            } else {
+                if (!(player instanceof ServerPlayer sp) || !has(sp)) {
+                    return InteractionResult.PASS;
+                }
+                ph = phase(sp.getUUID());
+            }
+            String refusal = refusal(ph, player.getItemInHand(hand));
+            if (refusal == null) {
                 return InteractionResult.PASS;
             }
-            Phase ph = phase(sp.getUUID());
-            ItemStack stack = sp.getItemInHand(hand);
-
-            if (ph.combat() == Combat.PASSIVE && isRanged(stack)) {
-                overlay(sp, "You can't bring yourself to hurt anything...");
-                return InteractionResult.FAIL;
+            if (level.isClientSide()) {
+                player.sendOverlayMessage(Component.literal(refusal));
             }
-            if (stack.has(DataComponents.FOOD)) {
-                boolean meat = isMeat(stack);
-                if (ph.diet() == Diet.VEGETARIAN && meat) {
-                    overlay(sp, "The thought of meat disgusts you...");
-                    return InteractionResult.FAIL;
-                }
-                if (ph.diet() == Diet.CARNIVORE && !meat) {
-                    overlay(sp, "You only crave meat...");
-                    return InteractionResult.FAIL;
-                }
+            else if (player instanceof ServerPlayer sp) {
+                overlay(sp, refusal);
             }
-            return InteractionResult.PASS;
+            return InteractionResult.FAIL;
         });
+    }
+
+    private static void sync(ServerPlayer p, Phase ph) {
+        Services.send(p, new BipolarityPayload(ph.combat().ordinal(), ph.diet().ordinal()));
+    }
+
+    private static String refusal(Phase ph, ItemStack stack) {
+        if (ph.combat() == Combat.PASSIVE && isRanged(stack)) {
+            return "You can't bring yourself to hurt anything...";
+        }
+        if (stack.has(DataComponents.FOOD)) {
+            boolean meat = isMeat(stack);
+            if (ph.diet() == Diet.VEGETARIAN && meat) {
+                return "The thought of meat disgusts you...";
+            }
+            if (ph.diet() == Diet.CARNIVORE && !meat) {
+                return "You only crave meat...";
+            }
+        }
+        return null;
     }
 
     @Override
     public void onRemove(ServerPlayer p) {
         STATES.remove(p.getUUID());
+        sync(p, Phase.NORMAL);
     }
 
     @Override

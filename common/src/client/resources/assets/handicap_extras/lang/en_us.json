@@ -1,4 +1,10 @@
 {
+  "handicap_extras.settings.multiplayer": "Multiplayer: %s",
+  "handicap_extras.settings.multiplayer.on": "On",
+  "handicap_extras.settings.multiplayer.off": "Off",
+  "handicap_extras.settings.multiplayer.mixed": "Mixed",
+  "handicap_extras.settings.multiplayer.tooltip": "Handicaps that need other players, like Conjoined or Broken Telephone. Turn them off for single player.",
+  "handicap_extras.settings.multiplayer.locked": "Only an operator can change this, in a world where the server has Handicap.",
   "handicap.handicap.separation_anxiety.name": "Separation Anxiety",
   "handicap.handicap.separation_anxiety.desc": "You don't do well alone",
   "handicap.handicap.gigantism.name": "Gigantism",

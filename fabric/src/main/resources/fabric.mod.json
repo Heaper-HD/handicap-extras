@@ -33,6 +33,6 @@
 		"minecraft": "~26.4",
 		"java": ">=25",
 		"fabric-api": "*",
-		"handicap": "1.9.0"
+		"handicap": "1.10.0"
 	}
 }

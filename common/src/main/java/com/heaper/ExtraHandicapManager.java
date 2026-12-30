@@ -3,6 +3,7 @@ package com.heaper;
 import com.handicap.Handicap;
 import com.handicap.HandicapManager;
 import com.handicap.HandicapState;
+import com.heaper.combo.ComboManager;
 import com.heaper.platform.ExtraEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -40,6 +41,7 @@ public class ExtraHandicapManager {
             for (ExtraHandicap h : ExtraHandicapsRegistry.all()) {
                 h.forget(id);
             }
+            ComboManager.forget(id);
         });
 
         ExtraEvents.PLAYER_RESPAWN.register(((_, newPlayer, _) ->
@@ -48,6 +50,7 @@ public class ExtraHandicapManager {
         ExtraEvents.SERVER_STOPPED.register(server -> {
             TRACKER.clear();
             ticks = 0;
+            ComboManager.clear();
         });
     }
 
@@ -66,6 +69,8 @@ public class ExtraHandicapManager {
         for (Handicap d : current) {
             ExtraHandicapsRegistry.get(d).onTick(p);
         }
+
+        ComboManager.tick(p, state.get(p.getUUID()));
     }
 
     public static void onConsume(ServerPlayer p, ItemStack item) {

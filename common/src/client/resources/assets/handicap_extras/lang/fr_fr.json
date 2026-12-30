@@ -1,4 +1,10 @@
 {
+  "handicap_extras.settings.multiplayer": "Multijoueur : %s",
+  "handicap_extras.settings.multiplayer.on": "Activé",
+  "handicap_extras.settings.multiplayer.off": "Désactivé",
+  "handicap_extras.settings.multiplayer.mixed": "Mixte",
+  "handicap_extras.settings.multiplayer.tooltip": "Les handicaps qui ont besoin d'autres joueurs, comme Siamois ou Téléphone arabe. Désactivez-les pour jouer seul.",
+  "handicap_extras.settings.multiplayer.locked": "Seul un opérateur peut modifier ceci, dans un monde où le serveur a Handicap.",
   "handicap.handicap.separation_anxiety.name": "Anxiété de séparation",
   "handicap.handicap.separation_anxiety.desc": "Vous supportez mal la solitude",
   "handicap.handicap.gigantism.name": "Gigantisme",

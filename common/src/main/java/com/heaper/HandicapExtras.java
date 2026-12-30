@@ -2,6 +2,7 @@ package com.heaper;
 
 import com.handicap.Handicap;
 import com.heaper.chat.ChatPipeline;
+import com.heaper.combo.ComboRegistry;
 import com.heaper.network.*;
 
 import com.heaper.platform.Services;
@@ -19,11 +20,11 @@ public class HandicapExtras {
 		Services.platform().registerClientbound(CameraJoltPayload.TYPE, CameraJoltPayload.CODEC);
 		Services.platform().registerClientbound(ImpulsePayload.TYPE, ImpulsePayload.CODEC);
 		Services.platform().registerClientbound(TetherPayload.TYPE, TetherPayload.CODEC);
-		Services.platform().registerClientbound(ExtraMaskPayload.TYPE, ExtraMaskPayload.CODEC);
-
-		ExtraMaskSync.register();
+		Services.platform().registerClientbound(MultiplayerSettingPayload.TYPE, MultiplayerSettingPayload.CODEC);
+		Services.platform().registerClientbound(BipolarityPayload.TYPE, BipolarityPayload.CODEC);
 
 		ExtraHandicapsRegistry.init();
+		ComboRegistry.init();
 		LOGGER.info(Handicap.values().length + " handicaps registered.");
 		if (Handicap.values().length > 192) {
 			throw new IllegalStateException("Too many handicaps (" + Handicap.values().length + "): the sync mask only holds 128");
