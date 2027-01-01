@@ -6,6 +6,17 @@ import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(Handicap.class)
 public enum HandicapsMixin {
+    // TODO(overlap): handicaps that overlap with the base Handicap mod, revisit before 1.0
+    //
+    // Strong overlap (same feel in play):
+    // - NightTerrors vs Handicap SLEEP_APNEA: both wake you up at random; Sleep Apnea also slow you.
+    // - Arachnophobia vs Handicap MONSTER_PHOBIA: spiders are monsters, both slow + weaken nearby.
+    // - RestlessLegs vs Handicap JUMP_CURSE: both make you jump on your own.
+    //
+    // Minor overlap (probably fine, only stacks oddly):
+    // - Dyscalculia, MirrorText vs handicap DYSLEXIA: Dyslexia already scrambles words and numbers.
+    // - Heavyweight vs Handicap BRITTLE_BONES: both make falls hurt more.
+    // - Allergy vs Handicap POLLEN_ALLERGY + SNEEZING: yours is the general, random-trigger version.
     SEPARATION_ANXIETY("separation_anxiety"),
     GIGANTISM("gigantism"),
     MOTION_SICKNESS("motion_sickness"),

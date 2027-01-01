@@ -15,6 +15,24 @@ public final class ExtraCombos {
     public static final Combo SILENCE = register(new Combo("silence",
             Set.of(Handicap.DEAF, ExtraHandicapTypes.HYPERACUSIS),
             Set.of(ExtraHandicapTypes.HYPERACUSIS)));
+    public static final Combo HOMEOSTASIS = register(new Combo("homeostasis",
+            Set.of(ExtraHandicapTypes.FAST_METABOLISM, ExtraHandicapTypes.SLOW_METABOLISM),
+            Set.of(ExtraHandicapTypes.FAST_METABOLISM, ExtraHandicapTypes.SLOW_METABOLISM)));
+    public static final Combo AVERAGE_HEIGHT = register(new Combo("average_height",
+            Set.of(Handicap.SHORT, ExtraHandicapTypes.GIGANTISM),
+            Set.of(ExtraHandicapTypes.GIGANTISM)));
+    public static final Combo DEEP_SLEEP = register(new Combo("deep_sleep",
+            Set.of(ExtraHandicapTypes.HEAVY_SLEEPER, ExtraHandicapTypes.NIGHT_TERRORS),
+            Set.of(ExtraHandicapTypes.NIGHT_TERRORS)));
+    public static final Combo OUT_COLD = register(new Combo("out_cold",
+            Set.of(ExtraHandicapTypes.HEAVY_SLEEPER, ExtraHandicapTypes.NARCOLEPSY),
+            Set.of(ExtraHandicapTypes.NARCOLEPSY)));
+    public static final Combo FINDER_KEEPERS = register(new Combo("find_keepers",
+            Set.of(Handicap.KLEPTOMANIA, ExtraHandicapTypes.COMPULSIVE_GIFTING),
+            Set.of(ExtraHandicapTypes.COMPULSIVE_GIFTING)));
+    public static final Combo NUMB_LEGS = register(new Combo("numb_legs",
+            Set.of(Handicap.PARAPLEGIA, ExtraHandicapTypes.RESTLESS_LEGS),
+            Set.of(ExtraHandicapTypes.RESTLESS_LEGS)));
     public static final Firestarter FIRESTARTER = register(new Firestarter());
 
     private static boolean frozen = false;
