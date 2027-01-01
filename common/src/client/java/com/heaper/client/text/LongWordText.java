@@ -2,6 +2,7 @@ package com.heaper.client.text;
 
 import com.handicap.Handicap;
 import com.handicap.client.ClientState;
+import com.heaper.handicap.ExtraHandicapTypes;
 import com.heaper.handicaps.Hippopotomonstrosesquippedaliophobia;
 
 import java.util.Collections;
@@ -30,10 +31,7 @@ public class LongWordText {
     private LongWordText() {}
 
     public static boolean active() {
-        if (handicap == null) {
-            handicap = Handicap.byId("hippopotomonstrosesquippedaliophobia");
-        }
-        return handicap != null && TextEffects.allowed() && ClientState.has(handicap);
+        return TextEffects.allowed() && ClientState.has(ExtraHandicapTypes.HIPPOPOTOMONSTROSESQUIPPEDALIOPHOBIA);
     }
 
     public static String apply(String text) {

@@ -2,6 +2,7 @@ package com.heaper.client.text;
 
 import com.handicap.Handicap;
 import com.handicap.client.ClientState;
+import com.heaper.handicap.ExtraHandicapTypes;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -22,16 +23,12 @@ public class DyscalculiaText {
                 }
             });
 
-    private static Handicap handicap;
     private static long cachedBucket = -1;
 
     private DyscalculiaText() {}
 
     public static boolean active() {
-        if (handicap == null) {
-            handicap = Handicap.byId("dyscalculia");
-        }
-        return handicap != null && TextEffects.allowed() && ClientState.has(handicap);
+        return TextEffects.allowed() && ClientState.has(ExtraHandicapTypes.DYSCALCULIA);
     }
 
     public static String apply(String text) {

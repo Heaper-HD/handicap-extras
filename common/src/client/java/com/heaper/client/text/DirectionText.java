@@ -2,6 +2,7 @@ package com.heaper.client.text;
 
 import com.handicap.Handicap;
 import com.handicap.client.ClientState;
+import com.heaper.handicap.ExtraHandicapTypes;
 
 import java.util.HashMap;
 import java.util.Locale;
@@ -21,10 +22,7 @@ public class DirectionText {
     private DirectionText() {}
 
     public static boolean active() {
-        if (handicap == null) {
-            handicap = Handicap.byId("no_sense_of_direction");
-        }
-        return handicap != null && TextEffects.allowed() && ClientState.has(handicap);
+        return TextEffects.allowed() && ClientState.has(ExtraHandicapTypes.NO_SENSE_OF_DIRECTION);
     }
 
     public static String apply(String text) {
