@@ -1,5 +1,6 @@
 package com.heaper.client;
 
+import com.heaper.client.combo.ClientComboRegistry;
 import com.heaper.client.effects.HudEffects;
 import com.heaper.client.platform.ClientServices;
 import com.heaper.client.platform.ExtraClientEvents;
@@ -15,6 +16,7 @@ import net.minecraft.client.player.LocalPlayer;
 public class HandicapExtrasClient {
 	public static void init() {
 		ExtraClientHandicapsRegistry.init();
+		ClientComboRegistry.init();
 		ExtraClientHandicapManager.register();
 		TetherClient.register();
 		TextRefresher.register();

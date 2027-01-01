@@ -4,7 +4,10 @@ import com.handicap.Handicap;
 import com.handicap.HandicapManager;
 import com.handicap.HandicapState;
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapManager;
 import com.heaper.ExtraHandicapsRegistry;
+import com.heaper.ServerBehaviour;
+import com.heaper.combo.ComboRegistry;
 import com.heaper.platform.ExtraEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -52,11 +55,9 @@ public class ChatPipeline {
 
     private static ChatMessage process(ServerPlayer sender, String text, HandicapState state) {
         ChatMessage msg = new ChatMessage(sender, text,
-        new ArrayList<>(sender.level().getServer().getPlayerList().getPlayers()));
-        for (ExtraHandicap h : ExtraHandicapsRegistry.all()) {
-            if (state.has(sender.getUUID(), h.handicap())) {
-                h.onChat(msg);
-            }
+                new ArrayList<>(sender.level().getServer().getPlayerList().getPlayers()));
+        for (ServerBehaviour b : ExtraHandicapManager.activeNow(sender)) {
+            b.onChat(msg);
         }
         return msg;
     }
@@ -70,8 +71,11 @@ public class ChatPipeline {
     }
 
     private static void observe(ServerPlayer sender, String text) {
-        for (ExtraHandicap h : ExtraHandicapsRegistry.all()) {
-            h.observerChat(sender, text);
+        for (ServerBehaviour b : ExtraHandicapsRegistry.all()) {
+            b.observerChat(sender, text);
+        }
+        for (ServerBehaviour b : ComboRegistry.all()) {
+            b.observerChat(sender, text);
         }
     }
 }

@@ -6,9 +6,11 @@ import com.handicap.HandicapManager;
 import com.handicap.HandicapState;
 import com.heaper.MultiplayerHandicaps;
 import com.heaper.MultiplayerSetting;
+import com.heaper.combo.ComboAnnouncer;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -45,5 +47,10 @@ public abstract class HandicapManagerMixin {
                                                            @Local(argsOnly = true) ServerPlayer p) {
         return original.call(state, d)
                 || (MultiplayerHandicaps.all().contains(d) && !MultiplayerSetting.enabled(p.level().getServer()));
+    }
+
+    @Inject(method = "announce", at = @At("TAIL"))
+    private static void handicap_extras$noteAnnounce(ServerPlayer p, Component message, CallbackInfo ci) {
+        ComboAnnouncer.noteAnnouncement(p);
     }
 }

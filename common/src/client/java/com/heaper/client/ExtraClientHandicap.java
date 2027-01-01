@@ -1,19 +1,22 @@
 package com.heaper.client;
 
+import com.handicap.Handicap;
 import com.handicap.client.ClientState;
-import com.heaper.HandicapBehaviour;
-import net.minecraft.client.Minecraft;
+import com.heaper.Handicaps;
 
-public abstract class ExtraClientHandicap extends HandicapBehaviour {
+public abstract class ExtraClientHandicap extends ClientBehaviour {
+    private final Handicap handicap;
+
     protected ExtraClientHandicap(String id) {
         super(id);
+        this.handicap = Handicaps.require(id);
     }
 
-    public void onGive(Minecraft mc) {}
-    public void onRemove(Minecraft mc) {}
-    public void onTick(Minecraft mc) {}
+    public final Handicap handicap() {
+        return handicap;
+    }
 
     protected boolean has() {
-        return ClientState.has(handicap());
+        return ClientState.has(handicap) && !ExtraClientHandicapManager.isSuppressed(handicap);
     }
 }
