@@ -2,7 +2,7 @@ package com.heaper.client.mixin;
 
 import com.handicap.client.HandicapSettingsScreen;
 import com.heaper.HandicapExtras;
-import com.heaper.MultiplayerSetting;
+import com.heaper.multiplayer.MultiplayerSetting;
 import com.heaper.client.ClientMultiplayerSetting;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;

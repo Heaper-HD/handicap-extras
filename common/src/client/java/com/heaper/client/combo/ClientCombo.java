@@ -1,6 +1,6 @@
 package com.heaper.client.combo;
 
-import com.heaper.client.ClientBehaviour;
+import com.heaper.client.behaviour.ClientBehaviour;
 import com.heaper.combo.Combo;
 
 public abstract class ClientCombo extends ClientBehaviour {

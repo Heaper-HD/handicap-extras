@@ -1,0 +1,73 @@
+package com.heaper.handicap;
+
+import com.handicap.Handicap;
+
+public final class ExtraHandicapTypes {
+    public static final Handicap ACROPHOBIA = Handicaps.require("acrophobia");
+    public static final Handicap AGORAPHOBIA = Handicaps.require("agoraphobia");
+    public static final Handicap ALEKTOROPHOBIA = Handicaps.require("alektorophobia");
+    public static final Handicap ALLERGY = Handicaps.require("allergy");
+    public static final Handicap AMNESIA = Handicaps.require("amnesia");
+    public static final Handicap ANEMIA = Handicaps.require("anemia");
+    public static final Handicap APHASIA = Handicaps.require("aphasia");
+    public static final Handicap AQUAPHOBIA = Handicaps.require("aquaphobia");
+    public static final Handicap ARACHNOPHOBIA = Handicaps.require("arachnophobia");
+    public static final Handicap BAD_BACK = Handicaps.require("bad_back");
+    public static final Handicap BATHOPHOBIA = Handicaps.require("bathophobia");
+    public static final Handicap BIPOLARITY = Handicaps.require("bipolarity");
+    public static final Handicap BROKEN_TELEPHONE = Handicaps.require("broken_telephone");
+    public static final Handicap CANNIBALISM = Handicaps.require("cannibalism");
+    public static final Handicap CANT_FEED_YOURSELF = Handicaps.require("cant_feed_yourself");
+    public static final Handicap COMPULSIVE_GIFTING = Handicaps.require("compulsive_gifting");
+    public static final Handicap CONJOINED = Handicaps.require("conjoined");
+    public static final Handicap CONTAGIOUS_COLD = Handicaps.require("contagious_cold");
+    public static final Handicap DYSCALCULIA = Handicaps.require("dyscalculia");
+    public static final Handicap ECHOLALIA = Handicaps.require("echolalia");
+    public static final Handicap ECHOPRAXIA = Handicaps.require("echopraxia");
+    public static final Handicap FAST_METABOLISM = Handicaps.require("fast_metabolism");
+    public static final Handicap FEATHERWEIGHT = Handicaps.require("featherweight");
+    public static final Handicap FOREIGN_ACCENT = Handicaps.require("foreign_accent");
+    public static final Handicap GERMAPHOBIA = Handicaps.require("germaphobia");
+    public static final Handicap GIGANTISM = Handicaps.require("gigantism");
+    public static final Handicap HAPHEPHOBIA = Handicaps.require("haphephobia");
+    public static final Handicap HEAVY_HANDED = Handicaps.require("heavy_handed");
+    public static final Handicap HEAVY_SLEEPER = Handicaps.require("heavy_sleeper");
+    public static final Handicap HEAVYWEIGHT = Handicaps.require("heavyweight");
+    public static final Handicap HEMOPHILIA = Handicaps.require("hemophilia");
+    public static final Handicap HEMOPHOBIA = Handicaps.require("hemophobia");
+    public static final Handicap HIPPOPOTOMONSTROSESQUIPPEDALIOPHOBIA = Handicaps.require("hippopotomonstrosesquippedaliophobia");
+    public static final Handicap HOARDING_DISORDER = Handicaps.require("hoarding_disorder");
+    public static final Handicap HYPERACUSIS = Handicaps.require("hyperacusis");
+    public static final Handicap HYPERPHAGIA = Handicaps.require("hyperphagia");
+    public static final Handicap HYPOTHERMIA = Handicaps.require("hypothermia");
+    public static final Handicap LOUD_SNORING = Handicaps.require("loud_snoring");
+    public static final Handicap MIRROR_WRITING = Handicaps.require("mirror_writing");
+    public static final Handicap MOTION_SICKNESS = Handicaps.require("motion_sickness");
+    public static final Handicap NARCOLEPSY = Handicaps.require("narcolepsy");
+    public static final Handicap NIGHT_TERRORS = Handicaps.require("night_terrors");
+    public static final Handicap NO_SENSE_OF_DIRECTION = Handicaps.require("no_sense_of_direction");
+    public static final Handicap NYCTOPHOBIA = Handicaps.require("nyctophobia");
+    public static final Handicap OMBROPHOBIA = Handicaps.require("ombrophobia");
+    public static final Handicap PARANOIA = Handicaps.require("paranoia");
+    public static final Handicap PHOTOPHOBIA = Handicaps.require("photophobia");
+    public static final Handicap PICA = Handicaps.require("pica");
+    public static final Handicap PICKY_EATER = Handicaps.require("picky_eater");
+    public static final Handicap PROCRASTINATION = Handicaps.require("procrastination");
+    public static final Handicap PYROMANIA = Handicaps.require("pyromania");
+    public static final Handicap PYROPHOBIA = Handicaps.require("pyrophobia");
+    public static final Handicap RESTLESS_LEGS = Handicaps.require("restless_legs");
+    public static final Handicap SELECTIVE_MUTISM = Handicaps.require("selective_mutism");
+    public static final Handicap SEPARATION_ANXIETY = Handicaps.require("separation_anxiety");
+    public static final Handicap SLEEP_TALKING = Handicaps.require("sleep_talking");
+    public static final Handicap SLOW_METABOLISM = Handicaps.require("slow_metabolism");
+    public static final Handicap SOCIAL_ANXIETY = Handicaps.require("social_anxiety");
+    public static final Handicap STAGE_FRIGHT = Handicaps.require("stage_fright");
+    public static final Handicap STUTTER = Handicaps.require("stutter");
+    public static final Handicap SUN_ALLERGY = Handicaps.require("sun_allergy");
+    public static final Handicap SYMPATHETIC_PAIN = Handicaps.require("sympathetic_pain");
+    public static final Handicap SYNESTHESIA = Handicaps.require("synesthesia");
+    public static final Handicap TAPEWORM = Handicaps.require("tapeworm");
+    public static final Handicap THALASSOPHOBIA = Handicaps.require("thalassophobia");
+
+    private ExtraHandicapTypes() {}
+}

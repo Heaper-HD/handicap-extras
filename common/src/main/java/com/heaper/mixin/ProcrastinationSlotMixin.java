@@ -1,7 +1,7 @@
 package com.heaper.mixin;
 
 import com.handicap.Handicap;
-import com.heaper.util.HandicapCheck;
+import com.heaper.handicap.HandicapCheck;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.FurnaceResultSlot;
 import net.minecraft.world.inventory.ResultSlot;

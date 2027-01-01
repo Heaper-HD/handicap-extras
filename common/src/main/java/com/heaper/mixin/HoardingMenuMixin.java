@@ -1,6 +1,6 @@
 package com.heaper.mixin;
 
-import com.heaper.extra_handicaps.HoardingDisorder;
+import com.heaper.handicaps.HoardingDisorder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;

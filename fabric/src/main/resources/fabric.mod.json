@@ -18,7 +18,7 @@
 			"com.heaper.fabric.HandicapExtrasFabric"
 		],
 		"client": [
-			"com.heaper.client.HandicapExtrasClientFabric"
+          "com.heaper.client.fabric.HandicapExtrasClientFabric"
 		]
 	},
 	"mixins": [

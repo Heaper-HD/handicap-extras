@@ -1,6 +1,6 @@
 package com.heaper.mixin;
 
-import com.heaper.extra_handicaps.HeavySleeper;
+import com.heaper.handicaps.HeavySleeper;
 import net.minecraft.server.level.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

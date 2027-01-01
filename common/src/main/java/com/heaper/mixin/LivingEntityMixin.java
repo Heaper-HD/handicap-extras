@@ -1,7 +1,7 @@
 package com.heaper.mixin;
 
-import com.heaper.ExtraHandicapManager;
-import com.heaper.extra_handicaps.HeavySleeper;
+import com.heaper.behaviour.BehaviourManager;
+import com.heaper.handicaps.HeavySleeper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -32,7 +32,7 @@ public class LivingEntityMixin {
         ItemStack item = handicap_extras$consuming;
         handicap_extras$consuming = null;
         if (item != null && (Object) this instanceof ServerPlayer p) {
-            ExtraHandicapManager.onConsume(p, item);
+            BehaviourManager.onConsume(p, item);
         }
     }
 
@@ -40,7 +40,7 @@ public class LivingEntityMixin {
             at = @At("RETURN"))
     private void handicap_extras$afterAddEffect(MobEffectInstance effect, Entity source, CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValue() && (Object) this instanceof ServerPlayer p) {
-            ExtraHandicapManager.onEffectAdded(p, effect);
+            BehaviourManager.onEffectAdded(p, effect);
         }
     }
 

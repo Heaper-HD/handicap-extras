@@ -1,6 +1,6 @@
 package com.heaper.mixin;
 
-import com.heaper.extra_handicaps.HeavyHanded;
+import com.heaper.handicaps.HeavyHanded;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;

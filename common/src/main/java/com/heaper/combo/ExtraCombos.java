@@ -1,7 +1,8 @@
 package com.heaper.combo;
 
 import com.handicap.Handicap;
-import com.heaper.ExtraHandicapTypes;
+import com.heaper.combo.combos.Firestarter;
+import com.heaper.handicap.ExtraHandicapTypes;
 
 import java.util.*;
 

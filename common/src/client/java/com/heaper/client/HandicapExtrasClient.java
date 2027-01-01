@@ -1,12 +1,12 @@
 package com.heaper.client;
 
-import com.heaper.client.combo.ExtraClientCombos;
+import com.heaper.client.behaviour.ClientBehaviourManager;import com.heaper.client.combo.ExtraClientCombos;
 import com.heaper.client.effects.HudEffects;
-import com.heaper.client.platform.ClientServices;
+import com.heaper.client.handicap.ExtraClientHandicaps;import com.heaper.client.platform.ClientServices;
 import com.heaper.client.platform.ExtraClientEvents;
 import com.heaper.client.rope.TetherClient;
 import com.heaper.client.text.TextRefresher;
-import com.heaper.extra_handicaps.Bipolarity;
+import com.heaper.handicaps.Bipolarity;
 import com.heaper.network.BipolarityPayload;
 import com.heaper.network.CameraJoltPayload;
 import com.heaper.network.MultiplayerSettingPayload;
@@ -17,7 +17,7 @@ public class HandicapExtrasClient {
 	public static void init() {
 		ExtraClientHandicaps.init();
 		ExtraClientCombos.init();
-		ExtraClientHandicapManager.register();
+		ClientBehaviourManager.register();
 		TetherClient.register();
 		TextRefresher.register();
 		HudEffects.init();

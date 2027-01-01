@@ -3,9 +3,9 @@ package com.heaper.chat;
 import com.handicap.Handicap;
 import com.handicap.HandicapManager;
 import com.handicap.HandicapState;
-import com.heaper.ExtraHandicapManager;
-import com.heaper.ExtraHandicaps;
-import com.heaper.ServerBehaviour;
+import com.heaper.behaviour.BehaviourManager;
+import com.heaper.handicap.ExtraHandicaps;
+import com.heaper.behaviour.ServerBehaviour;
 import com.heaper.combo.ExtraCombos;
 import com.heaper.platform.ExtraEvents;
 import net.minecraft.network.chat.Component;
@@ -55,7 +55,7 @@ public class ChatPipeline {
     private static ChatMessage process(ServerPlayer sender, String text, HandicapState state) {
         ChatMessage msg = new ChatMessage(sender, text,
                 new ArrayList<>(sender.level().getServer().getPlayerList().getPlayers()));
-        for (ServerBehaviour b : ExtraHandicapManager.activeNow(sender)) {
+        for (ServerBehaviour b : BehaviourManager.activeNow(sender)) {
             b.onChat(msg);
         }
         return msg;

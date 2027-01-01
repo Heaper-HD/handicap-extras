@@ -2,7 +2,7 @@ package com.heaper.client.text;
 
 import com.handicap.Handicap;
 import com.handicap.client.ClientState;
-import com.heaper.extra_handicaps.Hippopotomonstrosesquippedaliophobia;
+import com.heaper.handicaps.Hippopotomonstrosesquippedaliophobia;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;

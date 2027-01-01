@@ -1,6 +1,6 @@
 package com.heaper.mixin;
 
-import com.heaper.ExtraHandicapManager;
+import com.heaper.behaviour.BehaviourManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -15,7 +15,7 @@ public abstract class ItemEntityMixin {
     private void handicap_extras$onTouch(Player player, CallbackInfo ci) {
         ItemEntity self = (ItemEntity) (Object) this;
         if (player instanceof ServerPlayer sp && !self.hasPickUpDelay() && !self.getItem().isEmpty()) {
-            ExtraHandicapManager.onPickup(sp, self);
+            BehaviourManager.onPickup(sp, self);
         }
     }
 }

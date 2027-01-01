@@ -1,8 +1,10 @@
 package com.heaper;
 
 import com.handicap.Handicap;
+import com.heaper.behaviour.BehaviourManager;
 import com.heaper.chat.ChatPipeline;
 import com.heaper.combo.ExtraCombos;
+import com.heaper.handicap.ExtraHandicaps;
 import com.heaper.network.*;
 import com.heaper.platform.Services;
 import net.minecraft.resources.Identifier;
@@ -28,7 +30,7 @@ public class HandicapExtras {
 			throw new IllegalStateException("Too many handicaps (" + Handicap.values().length + "): the sync mask only holds 128");
 		}
 
-		ExtraHandicapManager.register();
+		BehaviourManager.register();
 		ChatPipeline.register();
 
 		LOGGER.info("Handicap Extras loaded.");

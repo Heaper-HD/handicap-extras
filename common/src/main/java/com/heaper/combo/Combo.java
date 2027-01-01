@@ -3,7 +3,7 @@ package com.heaper.combo;
 import com.handicap.Handicap;
 import com.handicap.HandicapManager;
 import com.handicap.HandicapState;
-import com.heaper.ServerBehaviour;
+import com.heaper.behaviour.ServerBehaviour;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Collections;

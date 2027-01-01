@@ -1,6 +1,6 @@
 package com.heaper.mixin;
 
-import com.heaper.extra_handicaps.Anemia;
+import com.heaper.handicaps.Anemia;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.server.level.ServerPlayer;
