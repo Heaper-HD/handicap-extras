@@ -16,6 +16,10 @@ import org.joml.Vector3f;
 import java.util.*;
 
 public class RopeVisual {
+    // TODO(rope): show tension.
+    //   When the rope is tight (rope.taut() / rope.stretch() > 0), make it visibly different:
+    //   slightly thinner or brighter, and/or play a creak sound at the pivot now and then,
+    //   so players can see why they're being pulled.
     public static final String TAG = "handicap_extras_rope";
 
     private static final float THICKNESS = 0.2f;

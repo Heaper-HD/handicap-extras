@@ -26,8 +26,11 @@ import net.minecraft.world.phys.Vec3;
 import java.util.*;
 
 public class Conjoined extends ExtraHandicap {
+    // TODO(rope): trust less from the client.
+    //   The strain size is still reported by the client (clamped by MAX_STRAIN).
+    //   matter on public servers, compute the partner's pull on the server from
+    //   rope.stretch() instead and use the payload only as a "pulling now" signal.
     private static final double HARD_LIMIT = 24.0;
-    private static final double TAUT = 0.3;
     private static final double SHOVE = 0.15;
     private static final double RESET_DISTANCE = 4.0;
     private static final double TRANSFER = 0.5;
@@ -72,18 +75,17 @@ public class Conjoined extends ExtraHandicap {
 
         Services.platform().registerServerbound(StrainPayload.TYPE, StrainPayload.CODEC, (payload, sender) -> {
             UUID partnerId = partners.get(sender.getUUID());
-            if (partnerId == null) {
+            Rope rope = ropes.get(sender.getUUID());
+            if (partnerId == null || rope == null || !rope.taut()) {
                 return;
             }
             ServerPlayer partner = sender.level().getServer().getPlayerList().getPlayer(partnerId);
             if (partner == null || partner.level() != sender.level()) {
                 return;
             }
-            Vec3 strain = new Vec3(payload.x(), payload.y(), payload.z());
-            if (strain.length() > MAX_STRAIN) {
-                strain = strain.normalize().scale(MAX_STRAIN);
-            }
-            push(partner, strain.scale(TRANSFER));
+            double strength = Math.min(new Vec3(payload.x(), payload.y(), payload.z()).length(), MAX_STRAIN);
+            boolean partnerIsA = rope.a.equals(partnerId);
+            push(partner, rope.pullDirection(partnerIsA).scale(strength * TRANSFER));
         });
 
         ExtraEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
@@ -264,7 +266,7 @@ public class Conjoined extends ExtraHandicap {
             sendTether(pa, rope, true);
             sendTether(pb, rope, false);
 
-            if (rope.stretch() > TAUT) {
+            if (rope.taut()) {
                 for (LivingEntity e : obstacles) {
                     for (int i = 1; i < Rope.POINTS - 1; i++) {
                         Vec3 pt = rope.point(i);

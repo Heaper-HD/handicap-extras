@@ -10,6 +10,11 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.Vec3;
 
 public class TetherClient {
+    // TODO(rope): elastic give before a hard stop.
+    //   Right now the limit is feeling like a wall. Could let the player go a bit further past
+    //   with a spring force that grows with the overshoot (raise TOLERANCE, lower CORRECTION),
+    //   and only clamp hard past that. Should also reduce jitter at that limit.
+    //   Keep this correction client-side: a fully server-side pull would lag by the player's ping.
     private static final int STALE_TICKS = 5;
     private static final double CORRECTION = 0.3;
     private static final double MAX_CORRECTION = 0.5;

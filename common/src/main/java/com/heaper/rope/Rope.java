@@ -2,9 +2,12 @@ package com.heaper.rope;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.List;
@@ -21,7 +24,6 @@ public class Rope {
     private static final int ITERATIONS = 40;
     private static final double EPS = 0.001;
     private static final double TAUT_MARGIN = 0.2;
-    private static final double BEND_COS = Math.cos(Math.toRadians(20));
 
     private static int nextId = 0;
 
@@ -33,10 +35,10 @@ public class Rope {
     private final Vec3[] prev = new Vec3[POINTS];
     private final Vec3[] before = new Vec3[POINTS];
     private final boolean[] grounded = new boolean[POINTS];
-    private double stretch = 0;
-    private double stretchRate = 0;
-    private final boolean[] contact = new boolean[POINTS];
-    private double path = 0;
+
+    private final int[] corners = new int[POINTS];
+    private int cornerCount = 0;
+    private double tautLength = 0;
 
     public Rope(UUID a, UUID b, Vec3 from, Vec3 to) {
         this.a = a;
@@ -49,14 +51,11 @@ public class Rope {
             pos[i] = from.lerp(to, (double) i / (POINTS - 1));
             prev[i] = pos[i];
         }
-        stretch = 0;
-        stretchRate = 0;
-        path = 0;
-        stretch = 0;
+        cornerCount = 0;
+        tautLength = from.distanceTo(to);
     }
 
     public void step(Level level, Vec3 from, Vec3 to, List<? extends Entity> obstacles) {
-        java.util.Arrays.fill(contact, false);
         for (int i = 1; i < POINTS - 1; i++) {
             Vec3 start = pos[i];
             Vec3 velocity = pos[i].subtract(prev[i]).scale(DAMPING);
@@ -109,13 +108,40 @@ public class Rope {
             }
         }
 
-        path = 0;
-        for (int i = 0; i < POINTS - 1; i++) {
-            path += pos[i + 1].distanceTo(pos[i]);
+        computeTautPath(level);
+    }
+
+    // TODO(rope): some caveats i need to fix later
+    //
+    // 1. A caught rope climbs to the top edge of the block.
+    //    Not sure if it's worth fixing this, could add a friction simulation,
+    //    but that could cause the rope to get stuck when climbing blocks as a
+    //    side effect.
+    // 2. The visible rope doesnt slide around corners
+    //    Even tough the pull is correct it could be fixed other then that it's
+    //    mostly visually impairing.
+    // 3. Feel: TetherClient TOLERANCE / CORRECT could be tuned and add a creak
+    //    sound when the rope stretches.
+    private void computeTautPath(Level level) {
+        cornerCount = 0;
+        tautLength = 0;
+        int current = 0;
+        while (current < POINTS - 1) {
+            int next = current + 1;
+            while (next < POINTS - 1 && visible(level, pos[current], pos[next + 1])) {
+                next++;
+            }
+            if (next < POINTS - 1) {
+                corners[cornerCount++] = next;
+            }
+            tautLength += pos[current].distanceTo(pos[next]);
+            current = next;
         }
-        double newStretch = Math.max(0, path - LENGTH);
-        stretchRate = newStretch - stretch;
-        stretch = newStretch;
+    }
+
+    private static boolean visible(Level level, Vec3 from, Vec3 to) {
+        return level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE,
+                CollisionContext.empty())).getType() == HitResult.Type.MISS;
     }
 
     private boolean collide(Level level, int i, Vec3 from) {
@@ -132,13 +158,13 @@ public class Rope {
                     continue;
                 }
                 for (AABB local : shape.toAabbs()) {
-                    AABB b = local.move(bp).inflate(RADIUS);
-                    if (!b.contains(p)) {
+                    AABB box = local.move(bp).inflate(RADIUS);
+                    if (!box.contains(p)) {
                         continue;
                     }
-                    double[] pen = {p.x - b.minX, b.maxX - p.x, p.y - b.minY, b.maxY - p.y, p.z - b.minZ, b.maxZ - p.z};
-                    boolean[] entered = {from.x <= b.minX, from.x >= b.maxX, from.y <= b.minY,
-                            from.y >= b.maxY, from.z <= b.minZ, from.z >= b.maxZ};
+                    double[] pen = {p.x - box.minX, box.maxX - p.x, p.y - box.minY, box.maxY - p.y, p.z - box.minZ, box.maxZ - p.z};
+                    boolean[] entered = {from.x <= box.minX, from.x >= box.maxX, from.y <= box.minY,
+                            from.y >= box.maxY, from.z <= box.minZ, from.z >= box.maxZ};
 
                     int face = -1;
                     for (int f = 0; f < 6; f++) {
@@ -156,18 +182,17 @@ public class Rope {
                     }
 
                     p = switch (face) {
-                        case 0 -> new Vec3(b.minX - EPS, p.y, p.z);
-                        case 1 -> new Vec3(b.maxX + EPS, p.y, p.z);
-                        case 2 -> new Vec3(p.x, b.minY - EPS, p.z);
-                        case 3 -> new Vec3(p.x, b.maxY + EPS, p.z);
-                        case 4 -> new Vec3(p.x, p.y, b.minZ - EPS);
-                        default -> new Vec3(p.x, p.y, b.maxZ + EPS);
+                        case 0 -> new Vec3(box.minX - EPS, p.y, p.z);
+                        case 1 -> new Vec3(box.maxX + EPS, p.y, p.z);
+                        case 2 -> new Vec3(p.x, box.minY - EPS, p.z);
+                        case 3 -> new Vec3(p.x, box.maxY + EPS, p.z);
+                        case 4 -> new Vec3(p.x, p.y, box.minZ - EPS);
+                        default -> new Vec3(p.x, p.y, box.maxZ + EPS);
                     };
                     if (face == 3) {
                         onTop = true;
                     }
                     moved = true;
-                    contact[i] = true;
                 }
             }
             pos[i] = p;
@@ -179,64 +204,31 @@ public class Rope {
     }
 
     public double stretch() {
-        return stretch;
-    }
-
-    public double stretchRate() {
-        return stretchRate;
+        return Math.max(0, tautLength - LENGTH);
     }
 
     public boolean taut() {
-        return path > LENGTH - TAUT_MARGIN;
+        return tautLength > LENGTH - TAUT_MARGIN;
     }
 
-    private int pivotIndex(boolean endA) {
-        if (taut()) {
-            if (endA) {
-                for (int i = 2; i < POINTS - 1; i++) {
-                    if (contact[i] && bends(i)) {
-                        return i;
-                    }
-                }
-            } else {
-                for (int i = POINTS - 3; i > 0; i--) {
-                    if (contact[i] && bends(i)) {
-                        return i;
-                    }
-                }
-            }
-        }
-        return endA ? POINTS - 1 : 0;
-    }
-
-    private boolean bends(int i) {
-        Vec3 in = pos[i].subtract(pos[i - 1]);
-        Vec3 out = pos[i + 1].subtract(pos[i]);
-        double l = in.length() * out.length();
-        return l > 1e-8 && in.dot(out) / l < BEND_COS;
+    private Vec3 end(boolean endA) {
+        return endA ? pos[0] : pos[POINTS - 1];
     }
 
     public Vec3 pivot(boolean endA) {
-        return pos[pivotIndex(endA)];
+        if (cornerCount == 0) {
+            return end(!endA);
+        }
+        return pos[endA ? corners[0] : corners[cornerCount - 1]];
     }
 
     public double allowed(boolean endA) {
-        int k = pivotIndex(endA);
-        double rest = 0;
-        if (endA) {
-            for (int i = k; i < POINTS - 1; i++) {
-                rest += pos[i + 1].distanceTo(pos[i]);
-            }
-        } else {
-            for (int i = 0; i < k; i++) {
-                rest += pos[i + 1].distanceTo(pos[i]);
-            }
-        }
-        return Math.max(0.5, LENGTH - rest);
+        double beyondPivot = tautLength - end(endA).distanceTo(pivot(endA));
+        return Math.max(0.5, LENGTH - beyondPivot);
     }
 
     public Vec3 pullDirection(boolean endA) {
-        Vec3 d = endA ? pos[1].subtract(pos[0]) : pos[POINTS - 2].subtract(pos[POINTS - 1]);
+        Vec3 d = pivot(endA).subtract(end(endA));
         return d.lengthSqr() < 1e-8 ? Vec3.ZERO : d.normalize();
     }
 
