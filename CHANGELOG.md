@@ -3,6 +3,43 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.0-beta] - 2027-01-01
+
+### Added
+- **Combos**: some pairs of handicaps now react to each other. When you get both, a combo is announced a few seconds after the handicap announcement, with its own sound and color. Combo work with Handicap's own handicaps too.
+  - Some combos give the pair a new effect.
+  - Others cancel handicaps that contradict each other.
+  - Combos come and go with their handicaps, and aren't announced again when you rejoin.
+- 9 combos:
+  - **Zero Sum**: Featherweight + Heavyweight cancel each other out.
+  - **Silence**: Deaf turn off Hyperacusis.
+  - **Firestarters**: Pyromania + Pyrophobia. Starting a fire makes you panic: you flinch away from it and get nauseous.
+  - **Homeostasis**: Fast Metabolism + Slow Metabolism cancel each other out.
+  - **Average Height**: Short turns off Gigantism.
+  - **Deep Sleep**: Heavy Sleeper turns off Night Terrors.
+  - **Out Cold**: with Heavy Sleeper, players can no longer slap you awake from Narcolepsy.
+  - **Finders Keepers**: Kleptomania turns off Compulsive Gifting.
+  - **Numb Legs**: Paraplegia turns off Restless Legs.
+- **Multiplayer setting** in Handicap's setting screen. It controls whether handicaps that need other players can be rolled.
+  - It starts **Off** in a new single player world and **On** on a dedicated server.
+  - It turns itself on the first time a second player joins.
+  - Clicking it yourself turns off the automatic switching.
+  - It only affects random rolls; `/handicap give` still gives you any handicap
+
+### Changed
+- Now required **Minecraft 26.4.1** (was 26.4).
+- Now requires **Handicap 1.10.0** (was 1.9.0). Handicap now syncs any number of handicaps, so the addon's own syncing for the handicaps past 128 was removed, along with the 192 limit.
+- **Conjoined**: the rope now only pulls when it's actually stretched tight. A slack or sagging rope no longer pulls you. Around corners, the pull.l comes form the corner and your partner is pulled along their own side of the rope.
+
+### Fixed
+- **Bipolarity**: refused food no longer blocks eating in other phases, and the refusal message shows again.
+- Multiplayer handicaps are no longer rolled in single player (see the Multiplayer setting).
+
+### Known issues
+- The translations follow Minecraft's language. If a language is forced in Handicap's settings (instead of Auto), this addon's handicaps stay in Minecraft's language.
+- Conjoined: when the rope is caught on a block, the visible rope doesn't slide around corner, so one side can still lock slack while it pulls.
+- NeoForge for Minecraft 26.4 is still in beta, so the NeoForge version may break on NeoForge updates.
+
 ## [0.4.0-beta] - 2026-12-18
 
 ### Added

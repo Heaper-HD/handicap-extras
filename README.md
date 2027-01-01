@@ -7,7 +7,7 @@ An addon for the [Handicap](https://github.com/FERSPl/Handicap) mod that adds 64
 
 > **Beta.** Expect bugs and missing features. See the [changelog](CHANGELOG.md) for known issues.
 
-The new handicaps plug straight into Handicap's own systems: they show up in its commands, random rolls, timer, settings and handicap list, and are saved and synced like the originals.
+The new handicaps plug straight into Handicap's own systems: they show up in its commands, random rolls, timer, settings and handicap list, and are saved and synced like the originals. Some pairs of handicaps also form **combos** that react to each other.
 
 In game, each handicap only gets a short, vague description, so you find out how it works by playing. The tables below spoil the details.
 
@@ -134,14 +134,37 @@ In game, each handicap only gets a short, vague description, so you find out how
 
 </details>
 
+## Combos
+
+When you have both handicaps of a pair, a combo is announced. Some give the pair a new effect, and others cancel a handicap that contradicts the other. Combos work with Handicap's own handicaps too.
+
+<details>
+
+<summary><b>Show all combos (spoilers)</b></summary>
+
+| Combo | Handicaps | Effect|
+|---|---|---|
+| Zero Sum | Featherweight + Heavyweight | They cancel each other out. |
+| Silence | Deaf + Hyperacusis | Hyperacusis is turned off. |
+| Firestarter | Pyromania + Pyrophobia | Starting a fire makes you flinch away from it and feel nauseous. |
+| Homestasis | Fast Metabolism + Slow Metabolism | They cancel each other out. |
+| Avarage Height | Short + Gigantism | Gigantism is turned off. |
+| Deep Sleep | Heavy Sleeper + Night Terrors | Night Terrors is turned off. |
+| Out Cold | Heavy Sleeper + Narcolepsy | Players can no longer slap you awake. |
+| Finders Keepers | Kleptomania + Compulsive Gifting | Compulsive Gifting is turned off. |
+| Numb Legs | Paraplegia + Restless Legs | Restless Legs is turned off. |
+
+</details>
+
+
 ## Requirements
 
-- Minecraft 26.4
+- Minecraft 26.4.1
 - One of:
   - **Fabric** Loader and Fabric API, with the `-fabric` jar
   - **Quilt** Loader and (Quilted) Fabric API, with the `-fabric` jar
   - **NeoForge**, with the `-neoforge` jar
-- [Handicap](https://www.curseforge.com/minecraft/mc-mods/handicap) **1.9.0 exactly**, for the same loader
+- [Handicap](https://www.curseforge.com/minecraft/mc-mods/handicap) **1.10.0 exactly**, for the same loader
 - Java 25
 
 Install on **both the server and every client**. The new handicaps are added to Handicap's handicap list, so a client without the addon would disagree with the server about which handicap is which.
@@ -154,6 +177,7 @@ Each version of this addon is built for one exact Handicap version, because it h
 
 | Addon | Minecraft | Handicap | Loaders |
 |---|---|---|---|
+| 0.5.0-beta | 26.4.1 | 1.10.0 | Fabric, Quilt, NeoForge |
 | 0.4.0-beta | 26.4 & 26.3| 1.9.0 | Fabric, Quilt, NeoForge |
 | 0.3.0-beta | 26.3 | 1.8.0 | Fabric |
 | 0.2.0-beta | 26.3 | 1.7.0 | Fabric |
@@ -162,6 +186,8 @@ Each version of this addon is built for one exact Handicap version, because it h
 ## Usage
 
 Everything is controlled through Handicap's existing commands and settings screen. The new handicaps appear there alongside the original ones and can be given, removed, disabled and rolled the same way.
+
+Handicap's settings screen also gets a **Multiplayer** button. It decides whether handicaps that need other players can be rolled. It starts Off in single player and On on servers, and turns itself on when a second player joins. Clicking it sets it by hand.
 
 ## Building
 
