@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -9,7 +10,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 
 public class MotionSickness extends ExtraHandicap {
     public MotionSickness() {
-        super("motion_sickness");
+        super(ExtraHandicapTypes.MOTION_SICKNESS);
     }
 
     @Override

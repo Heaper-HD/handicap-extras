@@ -4,11 +4,11 @@ import com.handicap.Handicap;
 import com.handicap.client.ClientState;
 import com.heaper.LifecycleTracker;
 import com.heaper.client.combo.ClientCombo;
-import com.heaper.client.combo.ClientComboRegistry;
+import com.heaper.client.combo.ExtraClientCombos;
 import com.heaper.client.effects.EffectChannel;
 import com.heaper.client.platform.ExtraClientEvents;
 import com.heaper.combo.Combo;
-import com.heaper.combo.ComboRegistry;
+import com.heaper.combo.ExtraCombos;
 
 import java.util.EnumSet;
 import java.util.LinkedHashSet;
@@ -28,17 +28,17 @@ public class ExtraClientHandicapManager {
                 owned.add(d);
             }
         }
-        ComboRegistry.Match match = ComboRegistry.match(owned);
+        ExtraCombos.Match match = ExtraCombos.match(owned);
         suppressed = match.suppressed();
 
         Set<ClientBehaviour> active = new LinkedHashSet<>();
-        for (ExtraClientHandicap h : ExtraClientHandicapsRegistry.all()) {
+        for (ExtraClientHandicap h : ExtraClientHandicaps.all()) {
             if (owned.contains(h.handicap()) && !suppressed.contains(h.handicap())) {
                 active.add(h);
             }
         }
         for (Combo c : match.combos()) {
-            ClientCombo cc = ClientComboRegistry.get(c.id());
+            ClientCombo cc = ExtraClientCombos.get(c);
             if (cc != null) {
                 active.add(cc);
             }
@@ -61,8 +61,9 @@ public class ExtraClientHandicapManager {
 
         ExtraClientEvents.CLIENT_DISCONNECT.register(mc -> mc.execute(() -> {
             for (ClientBehaviour b : TRACKER.forget(LOCAL)) {
-                b.onTick(mc);
+                b.onRemove(mc);
             }
+            suppressed = EnumSet.noneOf(Handicap.class);
             EffectChannel.resetAll();
         }));
     }

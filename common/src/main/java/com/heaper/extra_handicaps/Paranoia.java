@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -24,7 +25,7 @@ public class Paranoia extends ExtraHandicap {
     );
 
     public Paranoia() {
-        super("paranoia");
+        super(ExtraHandicapTypes.PARANOIA);
     }
 
     @Override

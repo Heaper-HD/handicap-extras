@@ -1,5 +1,6 @@
 package com.heaper.client.extra_handicaps;
 
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.client.effects.DeepVignette;
 import com.heaper.client.effects.SilhouetteOverlay;
 import net.minecraft.client.Minecraft;
@@ -21,7 +22,7 @@ public class ThalassophobiaClient extends ConditionRampHandicap {
     private int heartbeat = 0;
 
     public ThalassophobiaClient() {
-        super("thalassophobia", 0.02f, 0.04f, 1f,
+        super(ExtraHandicapTypes.THALASSOPHOBIA, 0.02f, 0.04f, 1f,
                 DeepVignette.CHANNEL.bind(),
                 SilhouetteOverlay.CHANNEL.bind());
     }

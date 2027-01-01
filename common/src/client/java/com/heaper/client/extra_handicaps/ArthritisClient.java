@@ -1,5 +1,6 @@
 package com.heaper.client.extra_handicaps;
 
+import com.handicap.Handicap;
 import com.heaper.client.ExtraClientHandicap;
 import com.heaper.extra_handicaps.Arthritis;
 import net.minecraft.client.Minecraft;
@@ -8,7 +9,7 @@ import net.minecraft.network.chat.Component;
 
 public class ArthritisClient extends ExtraClientHandicap {
     public ArthritisClient() {
-        super("arthritis");
+        super(Handicap.ARTHRITIS);
     }
 
     @Override

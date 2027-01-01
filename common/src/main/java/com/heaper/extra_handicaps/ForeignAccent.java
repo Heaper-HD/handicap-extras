@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.chat.ChatMessage;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -15,7 +16,7 @@ public class ForeignAccent extends ExtraHandicap {
     private final Map<UUID, Style> styles = new HashMap<>();
 
     public ForeignAccent () {
-        super("foreign_accent");
+        super(ExtraHandicapTypes.FOREIGN_ACCENT);
     }
 
     @Override

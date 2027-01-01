@@ -1,13 +1,14 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 public class Aquaphobia extends ExtraHandicap {
     public Aquaphobia() {
-        super("aquaphobia");
+        super(ExtraHandicapTypes.AQUAPHOBIA);
     }
 
     @Override

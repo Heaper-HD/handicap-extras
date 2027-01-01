@@ -1,12 +1,13 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.platform.ExtraEvents;
 import net.minecraft.server.level.ServerPlayer;
 
 public class Amnesia extends ExtraHandicap {
     public Amnesia() {
-        super("amnesia");
+        super(ExtraHandicapTypes.AMNESIA);
     }
 
     @Override

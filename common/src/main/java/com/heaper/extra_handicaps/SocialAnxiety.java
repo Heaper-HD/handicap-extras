@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.util.Nearby;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -18,7 +19,7 @@ public class SocialAnxiety extends ExtraHandicap {
     private final Set<UUID> overwhelmed = new HashSet<>();
 
     public SocialAnxiety() {
-        super("social_anxiety");
+        super(ExtraHandicapTypes.SOCIAL_ANXIETY);
     }
 
     public static boolean crowded(Player p) {

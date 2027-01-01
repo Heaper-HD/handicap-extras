@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -18,7 +19,7 @@ public class NightTerrors extends ExtraHandicap {
     private final Map<UUID, Integer> sleptSeconds = new HashMap<>();
 
     public NightTerrors() {
-        super("night_terrors");
+        super(ExtraHandicapTypes.NIGHT_TERRORS);
     }
 
     @Override

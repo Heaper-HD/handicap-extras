@@ -1,5 +1,6 @@
 package com.heaper.client.extra_handicaps;
 
+import com.handicap.Handicap;
 import com.heaper.client.ExtraClientHandicap;
 import com.heaper.client.effects.EffectChannel;
 import net.minecraft.client.Minecraft;
@@ -13,8 +14,8 @@ public abstract class ConditionRampHandicap extends ExtraClientHandicap {
     private final List<EffectChannel.Binding> effects;
     private float intensity = 0f;
 
-    protected ConditionRampHandicap(String id, float rampUp, float rampDown, float maxIntensity, EffectChannel.Binding... effects) {
-        super(id);
+    protected ConditionRampHandicap(Handicap handicap, float rampUp, float rampDown, float maxIntensity, EffectChannel.Binding... effects) {
+        super(handicap);
         this.rampUp = rampUp;
         this.rampDown = rampDown;
         this.maxIntensity = maxIntensity;

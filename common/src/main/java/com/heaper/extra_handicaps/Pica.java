@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.platform.ExtraEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -24,7 +25,7 @@ public class Pica extends ExtraHandicap {
     private final Map<UUID, Urge> urges = new HashMap<>();
 
     public Pica() {
-        super("pica");
+        super(ExtraHandicapTypes.PICA);
     }
 
     @Override

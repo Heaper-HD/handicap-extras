@@ -1,5 +1,6 @@
 package com.heaper.extra_handicaps;
 
+import com.handicap.Handicap;
 import com.heaper.ExtraHandicap;
 import com.heaper.platform.ExtraEvents;
 import com.heaper.util.HandicapCheck;
@@ -14,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class Arthritis extends ExtraHandicap {
     public Arthritis() {
-        super("arthritis");
+        super(Handicap.ARTHRITIS);
     }
 
     public static boolean locked(Player p) {

@@ -3,9 +3,7 @@ package com.heaper.combo;
 import com.handicap.Handicap;
 import com.handicap.HandicapManager;
 import com.handicap.HandicapState;
-import com.heaper.Handicaps;
 import com.heaper.ServerBehaviour;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Collections;
@@ -16,28 +14,22 @@ public class Combo extends ServerBehaviour {
     private final Set<Handicap> requires;
     private final Set<Handicap> suppresses;
 
-    public Combo(String id, Set<String> requires, Set<String> suppresses) {
+    public Combo(String id, Set<Handicap> requires, Set<Handicap> suppresses) {
         super(id);
         if (requires.size() < 2) {
             throw new IllegalArgumentException("Combo " + id + " needs at least tew handicaps");
         }
-        this.requires = resolve(requires);
-        this.suppresses = resolve(suppresses);
-        if (!this.requires.containsAll(this.suppresses)) {
+        if (!requires.containsAll(suppresses)) {
             throw new IllegalArgumentException("Combo " + id + " can only suppress handicaps it requires");
         }
+        this.requires = Collections.unmodifiableSet(EnumSet.copyOf(requires));
+        this.suppresses = suppresses.isEmpty()
+                ? Set.of()
+                : Collections.unmodifiableSet(EnumSet.copyOf(requires));
     }
 
-    public Combo(String id, Set<String> requires) {
+    public Combo(String id, Set<Handicap> requires) {
         this(id, requires, Set.of());
-    }
-
-    private static Set<Handicap> resolve(Set<String> ids) {
-        Set<Handicap> set = EnumSet.noneOf(Handicap.class);
-        for (String hid : ids) {
-            set.add(Handicaps.require(hid));
-        }
-        return Collections.unmodifiableSet(set);
     }
 
     public final Set<Handicap> requires() {
@@ -61,9 +53,5 @@ public class Combo extends ServerBehaviour {
     protected boolean has(ServerPlayer p) {
         HandicapState state = HandicapManager.state();
         return state != null && matches(state.get(p.getUUID()));
-    }
-
-    public void announce(ServerPlayer p) {
-        p.sendOverlayMessage(Component.translatable("handicap_extras.combo." + id()));
     }
 }

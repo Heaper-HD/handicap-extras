@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,7 +22,7 @@ public class SleepTalking extends ExtraHandicap {
     private final Map<UUID, String> lastSaid = new HashMap<>();
 
     public SleepTalking() {
-        super("sleep_talking");
+        super(ExtraHandicapTypes.SLEEP_TALKING);
     }
 
     @Override

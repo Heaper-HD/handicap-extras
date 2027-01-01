@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.util.Nearby;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.TamableAnimal;
@@ -20,7 +21,7 @@ public class SeparationAnxiety extends ExtraHandicap {
     private final Set<UUID> anxious = new HashSet<>();
 
     public SeparationAnxiety() {
-        super("separation_anxiety");
+        super(ExtraHandicapTypes.SEPARATION_ANXIETY);
     }
 
     @Override

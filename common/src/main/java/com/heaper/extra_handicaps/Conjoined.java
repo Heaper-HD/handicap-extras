@@ -3,6 +3,7 @@ package com.heaper.extra_handicaps;
 import com.handicap.HandicapManager;
 import com.handicap.HandicapState;
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.network.ImpulsePayload;
 import com.heaper.network.StrainPayload;
 import com.heaper.network.TetherPayload;
@@ -23,7 +24,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.*;
-import java.util.List;
 
 public class Conjoined extends ExtraHandicap {
     private static final double HARD_LIMIT = 24.0;
@@ -44,7 +44,7 @@ public class Conjoined extends ExtraHandicap {
     private final Map<UUID, ResourceKey<Level>> lastLevel = new HashMap<>();
 
     public Conjoined() {
-        super("conjoined");
+        super(ExtraHandicapTypes.CONJOINED);
     }
 
     private static MinecraftServer server(ServerPlayer p) {

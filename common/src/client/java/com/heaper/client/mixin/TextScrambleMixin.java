@@ -1,6 +1,9 @@
 package com.heaper.client.mixin;
 
-import com.heaper.client.text.*;
+import com.heaper.client.text.DirectionText;
+import com.heaper.client.text.DyscalculiaText;
+import com.heaper.client.text.LongWordText;
+import com.heaper.client.text.MirrorText;
 import net.minecraft.util.StringDecomposer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.chat.ChatMessage;
 import com.heaper.util.Nearby;
 
@@ -10,7 +11,7 @@ public class SelectiveMutism extends ExtraHandicap {
     private static final double RANGE = 16.0;
 
     public SelectiveMutism() {
-        super("selective_mutism");
+        super(ExtraHandicapTypes.SELECTIVE_MUTISM);
     }
 
     @Override

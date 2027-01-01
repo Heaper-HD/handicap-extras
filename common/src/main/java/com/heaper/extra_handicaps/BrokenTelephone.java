@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.chat.ChatMessage;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -9,7 +10,7 @@ import java.util.List;
 
 public class BrokenTelephone extends ExtraHandicap {
     public BrokenTelephone() {
-        super("broken_telephone");
+        super(ExtraHandicapTypes.BROKEN_TELEPHONE);
     }
 
     @Override

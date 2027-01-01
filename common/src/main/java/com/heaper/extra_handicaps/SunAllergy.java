@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -13,7 +14,7 @@ public class SunAllergy extends ExtraHandicap {
     private final Set<UUID> burning = new HashSet<>();
 
     public SunAllergy() {
-        super("sun_allergy");
+        super(ExtraHandicapTypes.SUN_ALLERGY);
     }
 
     @Override

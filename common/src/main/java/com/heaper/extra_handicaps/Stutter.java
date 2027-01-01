@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.chat.ChatMessage;
 import net.minecraft.util.RandomSource;
 
@@ -8,7 +9,7 @@ public class Stutter extends ExtraHandicap {
     private static final float CHANCE = 0.3f;
 
     public Stutter() {
-        super("stutter");
+        super(ExtraHandicapTypes.STUTTER);
     }
 
     @Override

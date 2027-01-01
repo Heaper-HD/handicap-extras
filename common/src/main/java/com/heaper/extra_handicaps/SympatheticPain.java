@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.platform.ExtraEvents;
 import com.heaper.util.Nearby;
 import net.minecraft.server.level.ServerLevel;
@@ -14,7 +15,7 @@ public class SympatheticPain extends ExtraHandicap {
     private boolean applying = false;
 
     public SympatheticPain() {
-        super("sympathetic_pain");
+        super(ExtraHandicapTypes.SYMPATHETIC_PAIN);
     }
 
     @Override

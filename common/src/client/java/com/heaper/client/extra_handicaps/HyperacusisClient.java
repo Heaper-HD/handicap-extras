@@ -1,5 +1,6 @@
 package com.heaper.client.extra_handicaps;
 
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.client.ExtraClientHandicap;
 import com.heaper.client.effects.CameraShake;
 import net.minecraft.client.Minecraft;
@@ -7,7 +8,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundEventListener;
 import net.minecraft.client.sounds.WeighedSoundEvents;
-import net.minecraft.util.Mth;
 
 public class HyperacusisClient extends ExtraClientHandicap implements SoundEventListener {
     private static final String[] LOUD = {
@@ -23,7 +23,7 @@ public class HyperacusisClient extends ExtraClientHandicap implements SoundEvent
     private float stun = 0f;
 
     public HyperacusisClient() {
-        super("hyperacusis");
+        super(ExtraHandicapTypes.HYPERACUSIS);
     }
 
     @Override

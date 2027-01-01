@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.chat.ChatMessage;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
@@ -17,7 +18,7 @@ public class Aphasia extends ExtraHandicap {
     private final Deque<String> recentWords = new ArrayDeque<>();
 
     public Aphasia() {
-        super("aphasia");
+        super(ExtraHandicapTypes.APHASIA);
     }
 
     @Override

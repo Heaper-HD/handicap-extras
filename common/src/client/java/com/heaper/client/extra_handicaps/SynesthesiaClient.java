@@ -1,5 +1,6 @@
 package com.heaper.client.extra_handicaps;
 
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.client.ExtraClientHandicap;
 import com.heaper.client.effects.SynesthesiaOverlay;
 import com.heaper.client.effects.SynesthesiaOverlay.Kind;
@@ -23,7 +24,7 @@ public class SynesthesiaClient extends ExtraClientHandicap implements SoundEvent
     private boolean active = false;
 
     public SynesthesiaClient() {
-        super("synesthesia");
+        super(ExtraHandicapTypes.SYNESTHESIA);
     }
 
     @Override

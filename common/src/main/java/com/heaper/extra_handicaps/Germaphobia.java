@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -10,7 +11,7 @@ import net.minecraft.world.entity.player.Player;
 
 public class Germaphobia extends ExtraHandicap {
     public Germaphobia() {
-        super("germaphobia");
+        super(ExtraHandicapTypes.GERMAPHOBIA);
     }
 
     @Override

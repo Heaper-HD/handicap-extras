@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.util.HandicapCheck;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,7 +15,7 @@ public class HoardingDisorder extends ExtraHandicap {
     private static final ThreadLocal<Boolean> DENIED = ThreadLocal.withInitial(() -> false);
 
     public HoardingDisorder() {
-        super("hoarding_disorder");
+        super(ExtraHandicapTypes.HOARDING_DISORDER);
         instance = this;
     }
 

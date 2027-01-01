@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -18,7 +19,7 @@ public class Nyctophobia extends ExtraHandicap {
     private final Map<UUID, Integer> darkSeconds = new HashMap<>();
 
     public Nyctophobia() {
-        super("nyctophobia");
+        super(ExtraHandicapTypes.NYCTOPHOBIA);
     }
 
     @Override

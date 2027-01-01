@@ -1,12 +1,13 @@
 package com.heaper.extra_handicaps;
 
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 public class Bathophobia extends PanicPhobia{
     public Bathophobia() {
-        super("bathophobia", -0.2, 0, -0.2, "You're so deep. the walls feel heavy.");
+        super(ExtraHandicapTypes.BATHOPHOBIA, -0.2, 0, -0.2, "You're so deep. the walls feel heavy.");
     }
 
     public static float depth(Player p) {

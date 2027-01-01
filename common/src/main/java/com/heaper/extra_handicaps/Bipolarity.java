@@ -3,11 +3,13 @@ package com.heaper.extra_handicaps;
 import com.handicap.Handicap;
 import com.handicap.client.ClientState;
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.network.BipolarityPayload;
 import com.heaper.platform.ExtraEvents;
 import com.heaper.platform.Services;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -47,7 +49,7 @@ public class Bipolarity extends ExtraHandicap {
     private static final Map<UUID, State> STATES = new HashMap<>();
 
     public Bipolarity() {
-        super("bipolarity");
+        super(ExtraHandicapTypes.BIPOLARITY);
     }
 
     public static Phase phase(UUID id) {

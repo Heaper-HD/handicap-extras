@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -18,7 +19,7 @@ public class PickyEater extends ExtraHandicap {
     private final Map<UUID, Item> lastFood = new HashMap<>();
 
     public PickyEater() {
-        super("picky_eater");
+        super(ExtraHandicapTypes.PICKY_EATER);
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.platform.ExtraEvents;
 import com.heaper.util.Nearby;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,7 +20,7 @@ public class Hemophobia extends ExtraHandicap {
     private final Map<UUID, Long> lastFaint = new HashMap<>();
 
     public Hemophobia() {
-        super("hemophobia");
+        super(ExtraHandicapTypes.HEMOPHOBIA);
     }
 
     @Override

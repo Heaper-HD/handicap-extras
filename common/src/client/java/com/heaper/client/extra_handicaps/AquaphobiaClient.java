@@ -1,5 +1,6 @@
 package com.heaper.client.extra_handicaps;
 
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.client.effects.CameraShake;
 import net.minecraft.client.Minecraft;
 
@@ -7,7 +8,7 @@ public class AquaphobiaClient extends ConditionRampHandicap {
     private static final double DRAG = 0.85;
 
     public AquaphobiaClient() {
-        super("aquaphobia", 0.03f, 0.05f, 0.8f, CameraShake.CHANNEL.bind());
+        super(ExtraHandicapTypes.AQUAPHOBIA, 0.03f, 0.05f, 0.8f, CameraShake.CHANNEL.bind());
     }
 
     @Override

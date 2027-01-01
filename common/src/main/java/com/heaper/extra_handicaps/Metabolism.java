@@ -1,5 +1,6 @@
 package com.heaper.extra_handicaps;
 
+import com.handicap.Handicap;
 import com.heaper.ExtraHandicap;
 import com.heaper.data.ExtraData;
 import com.heaper.platform.ExtraEvents;
@@ -10,7 +11,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
-import java.util.List;import java.util.concurrent.atomic.AtomicInteger;
+import java.util.List;
 
 public class Metabolism extends ExtraHandicap {
     private static final AttributeModifier.Operation OP = AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL;
@@ -22,10 +23,10 @@ public class Metabolism extends ExtraHandicap {
     private final double scale, speed, damage;
     private final String halfway, full;
 
-    protected Metabolism(String id, float exhaustionScale, double scale, double speed, double damage,
+    protected Metabolism(Handicap handicap, float exhaustionScale, double scale, double speed, double damage,
                          String halfway, String full) {
 
-        super(id);
+        super(handicap);
         this.exhaustionScale = exhaustionScale;
         this.scale = scale;
         this.speed = speed;

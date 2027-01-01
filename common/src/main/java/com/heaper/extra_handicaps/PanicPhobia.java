@@ -1,5 +1,6 @@
 package com.heaper.extra_handicaps;
 
+import com.handicap.Handicap;
 import com.heaper.ExtraHandicap;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -16,8 +17,8 @@ public abstract class PanicPhobia extends ExtraHandicap {
     private final String message;
     private final Set<UUID> panicking = new HashSet<>();
 
-    protected PanicPhobia(String id, double slow, double weak, double mining, String message) {
-        super(id);
+    protected PanicPhobia(Handicap handicap, double slow, double weak, double mining, String message) {
+        super(handicap);
         this.slow = slow;
         this.weak = weak;
         this.mining = mining;

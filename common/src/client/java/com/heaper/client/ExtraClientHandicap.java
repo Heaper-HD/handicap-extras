@@ -2,14 +2,13 @@ package com.heaper.client;
 
 import com.handicap.Handicap;
 import com.handicap.client.ClientState;
-import com.heaper.Handicaps;
 
 public abstract class ExtraClientHandicap extends ClientBehaviour {
     private final Handicap handicap;
 
-    protected ExtraClientHandicap(String id) {
-        super(id);
-        this.handicap = Handicaps.require(id);
+    protected ExtraClientHandicap(Handicap handicap) {
+        super(handicap.id);
+        this.handicap = handicap;
     }
 
     public final Handicap handicap() {

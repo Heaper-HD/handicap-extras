@@ -3,15 +3,15 @@ package com.heaper;
 import com.handicap.Handicap;
 import com.handicap.HandicapManager;
 import com.handicap.HandicapState;
-import com.heaper.combo.ComboRegistry;
+import com.heaper.combo.ExtraCombos;
 import net.minecraft.server.level.ServerPlayer;
 
 public abstract class ExtraHandicap extends ServerBehaviour {
     private final Handicap handicap;
 
-    protected ExtraHandicap(String id) {
-        super(id);
-        this.handicap = Handicaps.require(id);
+    protected ExtraHandicap(Handicap handicap) {
+        super(handicap.id);
+        this.handicap = handicap;
     }
 
     public final Handicap handicap() {
@@ -29,6 +29,6 @@ public abstract class ExtraHandicap extends ServerBehaviour {
         if (state == null || !state.has(p.getUUID(), handicap)) {
             return false;
         }
-        return !ComboRegistry.isSuppressed(state.get(p.getUUID()), handicap);
+        return !ExtraCombos.isSuppressed(state.get(p.getUUID()), handicap);
     }
 }

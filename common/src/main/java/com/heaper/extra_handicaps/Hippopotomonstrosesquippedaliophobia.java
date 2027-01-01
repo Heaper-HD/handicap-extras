@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.chat.ChatMessage;
 import com.heaper.util.Symptoms;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,7 +15,7 @@ public class Hippopotomonstrosesquippedaliophobia extends ExtraHandicap {
     public static final Pattern LONG_WORD = Pattern.compile("\\p{L}{12,}");
 
     public Hippopotomonstrosesquippedaliophobia() {
-        super("hippopotomonstrosesquippedaliophobia");
+        super(ExtraHandicapTypes.HIPPOPOTOMONSTROSESQUIPPEDALIOPHOBIA);
     }
 
     @Override

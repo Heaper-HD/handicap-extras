@@ -4,6 +4,7 @@ import com.handicap.Handicap;
 import com.handicap.HandicapManager;
 import com.handicap.HandicapState;
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.HashMap;
@@ -18,7 +19,7 @@ public class HeavySleeper extends ExtraHandicap {
     private boolean allowing = false;
 
     public HeavySleeper() {
-        super("heavy_sleeper");
+        super(ExtraHandicapTypes.HEAVY_SLEEPER);
         instance = this;
     }
 

@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.platform.ExtraEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -18,7 +19,7 @@ public class Haphephobia extends ExtraHandicap {
     private final Map<UUID, Integer> cooldown = new HashMap<>();
 
     public Haphephobia() {
-        super("haphephobia");
+        super(ExtraHandicapTypes.HAPHEPHOBIA);
     }
 
     @Override

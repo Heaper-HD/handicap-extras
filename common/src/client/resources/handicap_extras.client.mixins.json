@@ -3,12 +3,12 @@
 	"package": "com.heaper.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"CameraMixin",
-      	"TextScrambleMixin",
-		"CompassAngleMixin",
-		"KeyboardInputMixin",
-		"HandicapSettingsScreenMixin"
-	],
+      "CameraMixin",
+      "CompassAngleMixin",
+      "HandicapSettingsScreenMixin",
+      "KeyboardInputMixin",
+      "TextScrambleMixin"
+    ],
 	"injectors": {
 		"defaultRequire": 1
 	},

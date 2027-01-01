@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -13,7 +14,7 @@ public class Acrophobia extends ExtraHandicap {
     private static final int DEPTH = 5;
 
     public Acrophobia() {
-        super("acrophobia");
+        super(ExtraHandicapTypes.ACROPHOBIA);
     }
 
     public static boolean nearDrop(Player p) {

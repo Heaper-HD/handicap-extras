@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.util.Nearby;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -21,7 +22,7 @@ public class StageFright extends ExtraHandicap {
     private final Set<UUID> nervous = new HashSet<>();
 
     public StageFright() {
-        super("stage_fright");
+        super(ExtraHandicapTypes.STAGE_FRIGHT);
     }
 
     public static boolean watched(Player p) {

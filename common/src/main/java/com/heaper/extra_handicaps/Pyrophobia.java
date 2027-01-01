@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -24,7 +25,7 @@ public class Pyrophobia extends ExtraHandicap {
     private final Set<UUID> panicking = new HashSet<>();
 
     public Pyrophobia() {
-        super("pyrophobia");
+        super(ExtraHandicapTypes.PYROPHOBIA);
     }
 
     public static boolean nearFire(Player p) {

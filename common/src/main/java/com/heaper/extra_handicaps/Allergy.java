@@ -2,6 +2,7 @@ package com.heaper.extra_handicaps;
 
 import com.handicap.Handicap;
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.extra_handicaps.allergy.Allergen;
 import com.heaper.extra_handicaps.allergy.AllergenPool;
 import net.minecraft.ChatFormatting;
@@ -26,7 +27,7 @@ public class Allergy extends ExtraHandicap {
     private final Map<UUID, Integer> exposure = new HashMap<>();
 
     public Allergy() {
-        super("allergy");
+        super(ExtraHandicapTypes.ALLERGY);
     }
 
     @Override

@@ -4,7 +4,9 @@ import com.heaper.data.ExtraData;
 import com.heaper.network.MultiplayerSettingPayload;
 import com.heaper.platform.Services;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerPlayer;import java.util.List;
+import net.minecraft.server.level.ServerPlayer;
+
+import java.util.List;
 
 public final class MultiplayerSetting {
     public static final String KEY = "handicap_extras:multiplayer";

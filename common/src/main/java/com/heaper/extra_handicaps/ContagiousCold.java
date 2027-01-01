@@ -4,6 +4,7 @@ import com.handicap.Handicap;
 import com.handicap.HandicapManager;
 import com.handicap.HandicapState;
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.util.Nearby;
 import com.heaper.util.Symptoms;
 import net.minecraft.server.level.ServerLevel;
@@ -28,7 +29,7 @@ public class ContagiousCold extends ExtraHandicap {
     private final Map<UUID, Long> immuneUntil = new HashMap<>();
 
     public ContagiousCold() {
-        super("contagious_cold");
+        super(ExtraHandicapTypes.CONTAGIOUS_COLD);
     }
 
     private static long now(ServerPlayer p) {

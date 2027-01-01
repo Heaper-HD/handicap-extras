@@ -1,13 +1,17 @@
 package com.heaper.client.combo;
 
 import com.heaper.client.ClientBehaviour;
-import com.heaper.combo.ComboRegistry;
+import com.heaper.combo.Combo;
 
-public class ClientCombo extends ClientBehaviour {
-    protected ClientCombo(String id) {
-        super(id);
-        if (ComboRegistry.get(id) == null) {
-            throw new IllegalStateException("No combo with id '" + id + "' in ComboRegistry");
-        }
+public abstract class ClientCombo extends ClientBehaviour {
+    private final Combo combo;
+
+    protected ClientCombo(Combo combo) {
+        super(combo.id());
+        this.combo = combo;
+    }
+
+    public final Combo combo() {
+        return combo;
     }
 }

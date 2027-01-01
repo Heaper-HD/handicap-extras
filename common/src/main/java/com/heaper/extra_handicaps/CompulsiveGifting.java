@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.util.Nearby;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Prediction;
@@ -19,7 +20,7 @@ public class CompulsiveGifting extends ExtraHandicap {
     private static final int ONE_IN = 30;
 
     public CompulsiveGifting() {
-        super("compulsive_gifting");
+        super(ExtraHandicapTypes.COMPULSIVE_GIFTING);
     }
 
     @Override

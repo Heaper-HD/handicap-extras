@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -17,7 +18,7 @@ public class Agoraphobia extends ExtraHandicap {
     private final Map<UUID, Integer> exposedSeconds = new HashMap<>();
 
     public Agoraphobia() {
-        super("agoraphobia");
+        super(ExtraHandicapTypes.AGORAPHOBIA);
     }
 
     public static boolean exposed(Player p) {

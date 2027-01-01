@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 
@@ -21,7 +22,7 @@ public class RestlessLegs extends ExtraHandicap {
     private final Map<UUID, Legs> legs = new HashMap<>();
 
     public RestlessLegs() {
-        super("restless_legs");
+        super(ExtraHandicapTypes.RESTLESS_LEGS);
     }
 
     private static final class Legs {

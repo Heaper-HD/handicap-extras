@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.chat.ChatPipeline;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -14,7 +15,7 @@ public class Echolalia extends ExtraHandicap {
     private final Map<UUID, String> pending = new HashMap<>();
 
     public Echolalia() {
-        super("echolalia");
+        super(ExtraHandicapTypes.ECHOLALIA);
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.util.Nearby;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -12,7 +13,7 @@ public class LoudSnoring extends ExtraHandicap {
     private static final double RANGE = 20.0;
 
     public LoudSnoring() {
-        super("loud_snoring");
+        super(ExtraHandicapTypes.LOUD_SNORING);
     }
 
     @Override

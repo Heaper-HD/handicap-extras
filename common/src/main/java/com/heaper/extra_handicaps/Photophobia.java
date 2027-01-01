@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -18,7 +19,7 @@ public class Photophobia extends ExtraHandicap {
     private final Set<UUID> squinting = new HashSet<>();
 
     public Photophobia() {
-        super("photophobia");
+        super(ExtraHandicapTypes.PHOTOPHOBIA);
     }
 
     public static boolean dazzled(Player p) {

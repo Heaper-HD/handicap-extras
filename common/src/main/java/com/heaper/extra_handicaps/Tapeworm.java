@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,7 +22,7 @@ public class Tapeworm extends ExtraHandicap {
     private final Map<UUID, Integer> timer = new HashMap<>();
 
     public Tapeworm() {
-        super("tapeworm");
+        super(ExtraHandicapTypes.TAPEWORM);
     }
 
     @Override

@@ -1,9 +1,10 @@
 package com.heaper.extra_handicaps;
 
 import com.handicap.Handicap;
-import com.handicap.HandicapMod;
 import com.heaper.ExtraHandicap;
-import com.heaper.HandicapExtras;import com.heaper.mixin.HandicapManagerAccessor;
+import com.heaper.ExtraHandicapTypes;
+import com.heaper.HandicapExtras;
+import com.heaper.mixin.HandicapManagerAccessor;
 import com.heaper.mixin.NarcolepsyRuntimeAccessor;
 import com.heaper.platform.ExtraEvents;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,7 +17,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 
 public class Narcolepsy extends ExtraHandicap {
     public Narcolepsy() {
-        super("narcolepsy");
+        super(ExtraHandicapTypes.NARCOLEPSY);
     }
 
     @Override

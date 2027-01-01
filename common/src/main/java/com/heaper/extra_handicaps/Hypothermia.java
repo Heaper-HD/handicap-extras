@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.util.Nearby;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -18,7 +19,7 @@ public class Hypothermia extends ExtraHandicap {
     private final Map<UUID, Integer> coldSeconds = new HashMap<>();
 
     public Hypothermia() {
-        super("hypothermia");
+        super(ExtraHandicapTypes.HYPOTHERMIA);
     }
 
     private static boolean cold(ServerPlayer p) {

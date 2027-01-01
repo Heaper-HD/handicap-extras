@@ -2,6 +2,7 @@ package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
 import com.heaper.ExtraHandicapManager;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.platform.ExtraEvents;
 import com.heaper.util.HandicapCheck;
 import net.minecraft.core.component.DataComponents;
@@ -16,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class CantFeedYourself extends ExtraHandicap {
     public CantFeedYourself() {
-        super("cant_feed_yourself");
+        super(ExtraHandicapTypes.CANT_FEED_YOURSELF);
     }
 
     private static boolean isFood(ItemStack stack) {

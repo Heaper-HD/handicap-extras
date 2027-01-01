@@ -1,5 +1,6 @@
 package com.heaper.client.extra_handicaps;
 
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.client.EchoInput;
 import com.heaper.client.ExtraClientHandicap;
 import net.minecraft.client.Minecraft;
@@ -16,7 +17,7 @@ public class EchopraxiaClient extends ExtraClientHandicap {
     private boolean targetWasOnGround = true;
 
     public EchopraxiaClient() {
-        super("echopraxia");
+        super(ExtraHandicapTypes.ECHOPRAXIA);
     }
 
     private static LivingEntity findTarget(Minecraft mc) {

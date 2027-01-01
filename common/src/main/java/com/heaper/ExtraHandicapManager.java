@@ -5,7 +5,7 @@ import com.handicap.HandicapManager;
 import com.handicap.HandicapState;
 import com.heaper.combo.Combo;
 import com.heaper.combo.ComboAnnouncer;
-import com.heaper.combo.ComboRegistry;
+import com.heaper.combo.ExtraCombos;
 import com.heaper.platform.ExtraEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -44,10 +44,10 @@ public class ExtraHandicapManager {
             TRACKER.forget(id);
             ANNOUNCED.remove(id);
             ComboAnnouncer.clear();
-            for (ServerBehaviour b : ExtraHandicapsRegistry.all()) {
+            for (ServerBehaviour b : ExtraHandicaps.all()) {
                 b.forget(id);
             }
-            for (ServerBehaviour b : ComboRegistry.all()) {
+            for (ServerBehaviour b : ExtraCombos.all()) {
                 b.forget(id);
             }
         });
@@ -63,10 +63,10 @@ public class ExtraHandicapManager {
     }
 
     static Set<ServerBehaviour> activeFor(Set<Handicap> owned) {
-        ComboRegistry.Match match = ComboRegistry.match(owned);
+        ExtraCombos.Match match = ExtraCombos.match(owned);
         Set<ServerBehaviour> active = new LinkedHashSet<>();
         for (Handicap d : owned) {
-            ExtraHandicap h = ExtraHandicapsRegistry.get(d);
+            ExtraHandicap h = ExtraHandicaps.get(d);
             if (h != null && !match.suppressed().contains(d)) {
                 active.add(h);
             }

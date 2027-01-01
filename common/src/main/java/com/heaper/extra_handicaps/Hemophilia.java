@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.platform.ExtraEvents;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
@@ -26,7 +27,7 @@ public class Hemophilia extends ExtraHandicap {
     private boolean applyingBleed = false;
 
     public Hemophilia() {
-        super("hemophilia");
+        super(ExtraHandicapTypes.HEMOPHILIA);
     }
 
     private InteractionResult tryBandage(ServerPlayer patient, ServerPlayer healer, ItemStack stack) {

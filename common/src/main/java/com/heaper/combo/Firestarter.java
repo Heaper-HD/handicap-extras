@@ -1,5 +1,6 @@
 package com.heaper.combo;
 
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.extra_handicaps.Pyromania;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -9,9 +10,9 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.Set;
 
-public class FireStarter extends Combo {
-    public FireStarter() {
-        super("firestarter", Set.of("pyromania", "pyrophobia"));
+public class Firestarter extends Combo {
+    public Firestarter() {
+        super("firestarter", Set.of(ExtraHandicapTypes.PYROMANIA, ExtraHandicapTypes.PYROPHOBIA));
     }
 
     @Override

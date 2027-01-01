@@ -1,6 +1,7 @@
 package com.heaper.extra_handicaps;
 
 import com.heaper.ExtraHandicap;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.platform.Event;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,7 +27,7 @@ public class Pyromania extends ExtraHandicap {
     public static final Event<BiConsumer<ServerPlayer, BlockPos>> FIRE_STARTED = new Event<>();
 
     public Pyromania() {
-        super("pyromania");
+        super(ExtraHandicapTypes.PYROMANIA);
     }
 
     private static boolean isFireStarter(ItemStack stack) {

@@ -3,10 +3,9 @@ package com.heaper.extra_handicaps;
 import com.handicap.Handicap;
 import com.handicap.HandicapManager;
 import com.heaper.ExtraHandicap;
-import com.heaper.HandicapExtras;
+import com.heaper.ExtraHandicapTypes;
 import com.heaper.data.ExtraData;
 import com.heaper.platform.ExtraEvents;
-import com.mojang.serialization.Codec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -50,7 +49,7 @@ public class Cannibalism extends ExtraHandicap {
     private final Map<UUID, Integer> craving = new HashMap<>();
 
     public Cannibalism() {
-        super("cannibalism");
+        super(ExtraHandicapTypes.CANNIBALISM);
     }
 
     private static int rollUntil (ServerPlayer p) {
